@@ -9,13 +9,13 @@ import {
 } from 'react-native';
 
 const categories = [
-    { id: '1', name: 'BREAKFAST RECIPES' },
-    { id: '2', name: 'RICE BOWL RECIPES' },
-    { id: '3', name: 'RAMEN RECIPES' },
-    { id: '4', name: 'QUICK SNACKS RECIPES' },
-    { id: '5', name: 'SIDE DISHES RECIPES' },
-    { id: '6', name: 'DESSERT RECIPES' },
-    { id: '7', name: 'DRINKS RECIPES' },
+    { id: '1', name: 'BREAKFAST RECIPES 🍳' },
+    { id: '2', name: 'RICE BOWL RECIPES 🍚' },
+    { id: '3', name: 'RAMEN RECIPES 🍜' },
+    { id: '4', name: 'QUICK SNACKS RECIPES 🍢' },
+    { id: '5', name: 'SIDE DISHES RECIPES 🍤' },
+    { id: '6', name: 'DESSERT RECIPES 🍰' },
+    { id: '7', name: 'DRINKS RECIPES 🍹' },
 ];
 
 const Categories = ({ navigation }) => {
@@ -30,14 +30,12 @@ const Categories = ({ navigation }) => {
             {/* Title */}
             <Text style={styles.title}>Categories</Text>
 
-            {/* Categories Grid */}
+            {/* Categories List (Vertical) */}
             <FlatList
                 data={categories}
                 renderItem={renderItem}
                 keyExtractor={(item) => item.id}
-                numColumns={2}
-                columnWrapperStyle={styles.row}
-                contentContainerStyle={{ paddingBottom: 100 }}
+                contentContainerStyle={{ paddingBottom: 100, paddingHorizontal: 16 }}
                 showsVerticalScrollIndicator={false}
             />
 
@@ -77,19 +75,6 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: '#FFFFFF',
     },
-    header: {
-        backgroundColor: '#B04646',
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        paddingVertical: 20,
-        paddingHorizontal: 20,
-        width: '100%',
-    },
-    headerIcon: {
-        fontSize: 22,
-        color: '#FFFFFF',
-    },
     title: {
         color: '#B04646',
         fontSize: 22,
@@ -97,24 +82,17 @@ const styles = StyleSheet.create({
         marginVertical: 20,
         textAlign: 'center',
     },
-    row: {
-        justifyContent: 'space-between',
-        paddingHorizontal: 16,
-    },
     card: {
         backgroundColor: '#B04646',
         borderRadius: 16,
         paddingVertical: 30,
-        paddingHorizontal: 10,
         alignItems: 'center',
         justifyContent: 'center',
         marginBottom: 16,
-        flex: 1,
-        marginHorizontal: 4,
     },
     name: {
         color: '#FFFFFF',
-        fontSize: 14,
+        fontSize: 16,
         fontWeight: '600',
         textAlign: 'center',
     },
