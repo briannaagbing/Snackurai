@@ -117,7 +117,7 @@ const renderRecipe = ({ item }) => (
 
         <Image source={item.image} style={styles.recipeImage} />
 
-        <View style={styles.separator} />
+        <View style={styles.divider} />
 
         <Text style={styles.sectionTitle}>Ingredients:</Text>
         {item.ingredients.map((ingredient, index) => (
@@ -136,7 +136,12 @@ const renderRecipe = ({ item }) => (
 
     return (
         <SafeAreaView style={styles.container}>
-            <Text style={styles.header}>🍳 Breakfast Recipes</Text>
+            <View style={styles.headerContainer}>
+                <Text style={styles.headerEmoji}>🍳</Text>
+                <Text style={styles.headerTitle}>Breakfast Recipes</Text>
+                <Text style={styles.headerSubtitle}>Start your day with Japanese classics ☀️</Text>
+            </View>
+
 
             <FlatList
                 data={recipes}
@@ -146,7 +151,6 @@ const renderRecipe = ({ item }) => (
                 contentContainerStyle={{ paddingBottom: 100 }}
             />
 
-            {/* Bottom Navbar */}
             <View style={styles.navbar}>
                 <TouchableOpacity
                     style={styles.navItem}
