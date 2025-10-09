@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Homepage from './Screens/Homepage';
 import Categories from './Screens/Categories';
 import NavigationStyles from './Styles/AppStyles';
+import Breakfast from './Screens/Breakfast';
 
 const Stack = createNativeStackNavigator();
 
@@ -11,16 +12,9 @@ export default function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator initialRouteName="Home" screenOptions={NavigationStyles}>
-        <Stack.Screen 
-          name="Home" 
-          component={Homepage} 
-          options={{ title: 'Snackurai' }} 
-        />
-        <Stack.Screen 
-          name="Categories" 
-          component={Categories} 
-          options={{ title: 'Snackurai' }} 
-        />
+        <Stack.Screen name="Home" component={Homepage} options={{ title: 'Snackurai' }}/>
+        <Stack.Screen name="Categories" component={Categories} options={{ title: 'Snackurai' }}/>
+        <Stack.Screen name="Breakfast" component={Breakfast} options={{ title: 'Snackurai' }}/>
       </Stack.Navigator>
     </NavigationContainer>
   );

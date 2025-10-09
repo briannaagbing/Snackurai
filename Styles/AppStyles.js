@@ -1,8 +1,8 @@
 export default {
     headerStyle: {
-        backgroundColor: '#B04646', // Snackurai red
+        backgroundColor: '#B04646',
     },
-    headerTintColor: '#FFFFFF', // White text and icons
+    headerTintColor: '#FFFFFF', 
     headerTitleStyle: {
         fontWeight: '700',
         fontSize: 20,

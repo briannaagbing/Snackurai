@@ -1,25 +1,18 @@
 import React from 'react';
-import {
-    View,
-    Text,
-    StyleSheet,
-    TouchableOpacity,
-    SafeAreaView,
-    ScrollView,
-} from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
 
 const Homepage = ({ navigation }) => {
     return (
         <SafeAreaView style={styles.container}>
 
             <ScrollView contentContainerStyle={styles.scrollContent}>
-                {/* Welcome Section */}
+
                 <Text style={styles.title}>Welcome to Snackurai</Text>
                 <Text style={styles.subtitle}>
                     Discover your next favorite Japanese recipe!
                 </Text>
 
-                {/* Categories Section */}
+
                 <View style={styles.sectionHeader}>
                     <Text style={styles.sectionTitle}>Categories</Text>
                     <TouchableOpacity onPress={() => navigation.navigate('Categories')}>
@@ -27,7 +20,7 @@ const Homepage = ({ navigation }) => {
                     </TouchableOpacity>
                 </View>
 
-                {/* Sample Category List */}
+
                 <View style={styles.categoryRow}>
                     <TouchableOpacity style={styles.categoryCard}>
                         <Text style={styles.categoryText}>🍜 Ramen</Text>
@@ -37,7 +30,7 @@ const Homepage = ({ navigation }) => {
                     </TouchableOpacity>
                 </View>
 
-                {/* Featured Recipes */}
+
                 <View style={styles.sectionHeader}>
                     <Text style={styles.sectionTitle}>Featured Recipes</Text>
                 </View>
@@ -46,7 +39,7 @@ const Homepage = ({ navigation }) => {
                 </View>
             </ScrollView>
 
-            {/* Bottom Navigation */}
+
             <View style={styles.navbar}>
                 <TouchableOpacity style={styles.navItem}>
                     <Text style={styles.navEmoji}>🏠</Text>

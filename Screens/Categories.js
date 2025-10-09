@@ -9,28 +9,35 @@ import {
 } from 'react-native';
 
 const categories = [
-    { id: '1', name: 'BREAKFAST RECIPES 🍳' },
+    { id: '1', name: 'BREAKFAST RECIPES 🍳', screen: 'Breakfast' },
     { id: '2', name: 'RICE BOWL RECIPES 🍚' },
     { id: '3', name: 'RAMEN RECIPES 🍜' },
-    { id: '4', name: 'QUICK SNACKS RECIPES 🍢' },
-    { id: '5', name: 'SIDE DISHES RECIPES 🍤' },
+    { id: '4', name: 'QUICK SNACKS RECIPES 🍘' },
+    { id: '5', name: 'SIDE DISHES RECIPES 🥢' },
     { id: '6', name: 'DESSERT RECIPES 🍰' },
-    { id: '7', name: 'DRINKS RECIPES 🍹' },
+    { id: '7', name: 'DRINKS RECIPES 🍵' },
 ];
 
 const Categories = ({ navigation }) => {
     const renderItem = ({ item }) => (
-        <TouchableOpacity style={styles.card}>
+        <TouchableOpacity
+            style={styles.card}
+            onPress={() => {
+                if (item.screen) {
+                    navigation.navigate(item.screen);
+                }
+            }}
+        >
             <Text style={styles.name}>{item.name}</Text>
         </TouchableOpacity>
     );
 
     return (
         <SafeAreaView style={styles.container}>
-            {/* Title */}
+
             <Text style={styles.title}>Categories</Text>
 
-            {/* Categories List (Vertical) */}
+
             <FlatList
                 data={categories}
                 renderItem={renderItem}
@@ -39,7 +46,7 @@ const Categories = ({ navigation }) => {
                 showsVerticalScrollIndicator={false}
             />
 
-            {/* Bottom Navigation */}
+
             <View style={styles.navbar}>
                 <TouchableOpacity
                     style={styles.navItem}
@@ -85,7 +92,8 @@ const styles = StyleSheet.create({
     card: {
         backgroundColor: '#B04646',
         borderRadius: 16,
-        paddingVertical: 30,
+        paddingVertical: 25,
+        paddingHorizontal: 10,
         alignItems: 'center',
         justifyContent: 'center',
         marginBottom: 16,

@@ -1,21 +1,12 @@
 import React from 'react';
-import {
-    View,
-    Text,
-    StyleSheet,
-    TouchableOpacity,
-    Image,
-    SafeAreaView,
-} from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Image, SafeAreaView } from 'react-native';
 
 const SplashScreen = ({ navigation }) => {
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.content}>
-                {/* App Logo */}
                 <Text style={styles.logo}>SNACKURAI</Text>
 
-                {/* Ramen Image */}
                 <View style={styles.imageContainer}>
                     <Image
                         source={{
@@ -25,13 +16,11 @@ const SplashScreen = ({ navigation }) => {
                     />
                 </View>
 
-                {/* Title & Subtitle */}
                 <Text style={styles.mainTitle}>THE TASTE OF JAPANESE FOOD</Text>
                 <Text style={styles.subtitle}>
                     Feel the taste of the most popular Japanese foods from anywhere and anytime.
                 </Text>
 
-                {/* Get Started Button */}
                 <TouchableOpacity
                     style={styles.button}
                     onPress={() => navigation.navigate('Home')}
