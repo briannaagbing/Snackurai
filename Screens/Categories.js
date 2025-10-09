@@ -6,7 +6,7 @@ const categories = [
     { id: '1', name: '🍳 Breakfast Recipes ', screen: 'Breakfast' },
     { id: '2', name: '🍚 Rice Bowl Recipes', screen: 'RiceBowl' },
     { id: '3', name: '🍜 Ramen Recipes', screen: 'Ramen' },
-    { id: '4', name: '🍘 Quick Snacks Recipes' },
+    { id: '4', name: '🍘 Quick Snacks Recipes', screen: 'QuickSnacks' },
     { id: '5', name: '🍤 Side Dishes Recipes' },
     { id: '6', name: '🍰 Dessert Recipes' },
     { id: '7', name: '🍵 Drinks Recipes' },

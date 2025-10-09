@@ -1,0 +1,190 @@
+import React from 'react';
+import { View, Text, FlatList, Image, SafeAreaView, TouchableOpacity } from 'react-native';
+import styles from '../Styles/RamenStyles';
+
+const recipes = [
+    {
+        id: '1',
+        name: '🐙 TAKOYAKI (Octopus Balls)',
+        time: '30–40 minutes',
+        servings: '4',
+        image: 'https://www.justonecookbook.com/wp-content/uploads/2025/08/Takoyaki-Recipe-2966-II-1024x1536.jpg',
+        ingredients: [
+            'For the Batter:',
+            '1 cup (120 g) all-purpose flour',
+            '2 cups (480 ml) dashi stock',
+            '1 large egg',
+            '1 teaspoon soy sauce',
+            '½ teaspoon salt',
+            '½ teaspoon baking powder (optional)',
+            '',
+            'For the Filling:',
+            '100 g boiled octopus (tako), chopped',
+            '2 tablespoons green onions, chopped',
+            '1 tablespoon pickled red ginger (benishoga)',
+            '2 tablespoons tempura scraps (tenkasu)',
+            '',
+            'For the Toppings:',
+            '2 tablespoons takoyaki sauce',
+            '2 tablespoons Japanese mayonnaise',
+            '1 teaspoon aonori (seaweed flakes)',
+            '1 tablespoon katsuobushi (bonito flakes)',
+        ],
+        steps: [
+            'In a bowl, whisk together flour, salt, and baking powder. Add dashi stock, egg, and soy sauce. Mix until smooth and slightly runny.',
+            'Preheat the takoyaki pan over medium heat and brush each hole generously with oil.',
+            'Pour the batter into each hole, slightly overflowing the edges.',
+            'Add octopus, green onions, pickled ginger, and tenkasu into each mold.',
+            'When edges start to set (after 1–2 minutes), use a skewer to flip each takoyaki 90°. Tuck in any overflowed batter to form a ball.',
+            'Continue rotating every minute until golden brown on all sides (about 6–7 minutes total).',
+            'Transfer to a plate, drizzle with takoyaki sauce and mayonnaise, then sprinkle aonori and bonito flakes on top.',
+            'Serve hot and enjoy!',
+        ],
+    },
+    {
+        id: '2',
+        name: '🍙 ONIGIRI (Rice Balls)',
+        time: '10 minutes',
+        servings: '2–3',
+        image: 'https://www.justonecookbook.com/wp-content/uploads/2023/09/Onigiri-Japanese-Rice-Balls-2053-II-1024x1536.jpg',
+        ingredients: [
+            '1 cup cooked Japanese rice',
+            'A pinch of salt',
+            'Fillings: tuna mayo, pickled plum (umeboshi), or salmon flakes',
+            'Nori (seaweed sheets)',
+        ],
+        steps: [
+            'Wet your hands and sprinkle with salt.',
+            'Take a handful of rice and place filling in the center.',
+            'Shape into a triangle or ball.',
+            'Wrap with a strip of nori and serve.',
+        ],
+    },
+    {
+        id: '3',
+        name: '🍢 YAKITORI (Grilled Chicken Skewers)',
+        time: '20–25 minutes',
+        servings: '2',
+        image: 'https://www.justonecookbook.com/wp-content/uploads/2024/04/Yakitori-7804-II-1024x1536.jpg',
+        ingredients: [
+            '200 g chicken thigh (cubed)',
+            'Green onions (cut into 1-inch pieces)',
+            '2 tablespoons soy sauce',
+            '1 tablespoon mirin',
+            '1 tablespoon sugar',
+            'Bamboo skewers',
+        ],
+        steps: [
+            'Mix soy sauce, mirin, and sugar to make the sauce.',
+            'Thread chicken pieces and green onions onto skewers.',
+            'Grill or pan-fry until golden brown, brushing with sauce while cooking.',
+            'Serve hot — savory, smoky, and perfect with rice or beer.',
+        ],
+    },
+    {
+        id: '4',
+        name: '🍡 DANGO (Sweet Rice Dumplings)',
+        time: '20 minutes',
+        servings: '4 skewers',
+        image: 'https://www.justonecookbook.com/wp-content/uploads/2019/09/Tsukimi-Dango-0908-II.jpg',
+        ingredients: [
+            '1 cup glutinous rice flour',
+            '½ cup water',
+            '2 tablespoons soy sauce',
+            '2 tablespoons sugar',
+            '1 teaspoon cornstarch (for glaze)',
+        ],
+        steps: [
+            'Mix rice flour and water into a smooth dough.',
+            'Roll into small balls and boil until they float (about 3 minutes).',
+            'Skewer three dumplings per stick.',
+            'In a pan, mix soy sauce, sugar, and cornstarch with water to make a glaze.',
+            'Brush glaze over dumplings and serve warm.',
+        ],
+    },
+    {
+        id: '5',
+        name: '🥪 JAPANESE EGG SANDWICH (Tamago Sando)',
+        time: '5–7 minutes',
+        servings: '1',
+        image: 'https://www.justonecookbook.com/wp-content/uploads/2019/03/Tamago-Sando-II.jpg',
+        ingredients: [
+            '2 slices milk bread (shokupan or white bread)',
+            '1 hard-boiled egg',
+            '1 tablespoon Japanese mayo (Kewpie or regular)',
+            'Salt and pepper to taste',
+        ],
+        steps: [
+            'Mash the boiled egg in a bowl.',
+            'Add mayo, salt, and pepper, then mix well.',
+            'Spread the mixture on one slice of bread and top with the other slice.',
+            'Cut off crusts, slice in half, and serve.',
+        ],
+    },
+];
+
+const QuickSnacks = ({ navigation }) => {
+    const renderRecipe = ({ item }) => (
+        <View style={styles.card}>
+            <Text style={styles.recipeTitle}>{item.name}</Text>
+            <Text style={styles.meta}>
+                ⏱ {item.time}   🍽 Servings: {item.servings}
+            </Text>
+
+            <Image source={{ uri: item.image }} style={styles.recipeImage} />
+
+            <View style={styles.divider} />
+
+            <Text style={styles.sectionTitle}>Ingredients:</Text>
+            {item.ingredients.map((ingredient, index) => (
+                <Text key={index} style={styles.textItem}>• {ingredient}</Text>
+            ))}
+
+            <View style={styles.spacer} />
+
+            <View style={styles.divider} />
+
+            <Text style={styles.sectionTitle}>Steps:</Text>
+            {item.steps.map((step, index) => (
+                <Text key={index} style={styles.textItem}>{index + 1}. {step}</Text>
+            ))}
+        </View>
+    );
+
+    return (
+        <SafeAreaView style={styles.container}>
+            <View style={styles.headerContainer}>
+                <Text style={styles.headerEmoji}>🍢</Text>
+                <Text style={styles.headerTitle}>Quick Japanese Snacks</Text>
+                <Text style={styles.headerSubtitle}>Delicious street food & comfort bites 🍙</Text>
+            </View>
+
+            <FlatList
+                data={recipes}
+                renderItem={renderRecipe}
+                keyExtractor={(item) => item.id}
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={{ paddingBottom: 100 }}
+            />
+
+            <View style={styles.navbar}>
+                <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Home')}>
+                    <Text style={styles.navEmoji}>🏠</Text>
+                    <Text style={styles.navText}>Home</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Categories')}>
+                    <Text style={styles.navEmoji}>🍱</Text>
+                    <Text style={styles.navText}>Categories</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={styles.navItem}>
+                    <Text style={styles.navEmoji}>❤️</Text>
+                    <Text style={styles.navText}>Favorites</Text>
+                </TouchableOpacity>
+            </View>
+        </SafeAreaView>
+    );
+};
+
+export default QuickSnacks;
