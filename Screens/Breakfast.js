@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet, FlatList, Image, ScrollView, SafeAreaView } from 'react-native';
+import { View, Text, FlatList, Image, SafeAreaView, TouchableOpacity } from 'react-native';
+import styles from '../Styles/BreakfastStyles';
 
 const recipes = [
     {
@@ -7,10 +8,7 @@ const recipes = [
         name: '🍲 Miso Soup',
         time: '15 minutes',
         servings: '2',
-        images: [
-            'https://images.unsplash.com/photo-1606788075761-18686a6ec7b9',
-            'https://images.unsplash.com/photo-1606813902860-0e6e1dfb9c47',
-        ],
+        image: { uri: 'https://www.justonecookbook.com/wp-content/uploads/2022/06/Miso-Soup-8271-II.jpg' },
         ingredients: [
             '2 cups (480 ml) dashi (Japanese soup stock)',
             '2–3 tablespoons miso paste (white or red)',
@@ -29,35 +27,29 @@ const recipes = [
     },
     {
         id: '2',
-        name: '🥕 Kenchin Jiru (Japanese Vegetable Soup)',
+        name: '🥕 Kenchin Jiru (Vegetable Soup)',
         time: '35 minutes',
         servings: '2–3',
-        images: [
-            'https://images.unsplash.com/photo-1587398412138-681d7b3a8e7e',
-            'https://images.unsplash.com/photo-1617196034796-73f8d7e9e79a',
-        ],
+        image: { uri: 'https://www.justonecookbook.com/wp-content/uploads/2020/11/Kenchinjiru-0997-III.jpg' },
         ingredients: [
-            '1 tablespoon sesame oil',
+            '1 tbsp sesame oil',
             '1/2 block firm tofu (crumbled)',
             '1 carrot (sliced thin)',
-            '1/2 daikon radish (sliced or matchsticks)',
+            '1/2 daikon radish (sliced)',
             '1 potato (peeled and cubed)',
-            '1/2 burdock root (optional)',
             '2–3 shiitake mushrooms (sliced)',
-            '4 cups (1 L) dashi stock',
-            '2 tablespoons soy sauce',
-            '1 tablespoon mirin (optional)',
+            '4 cups dashi stock',
+            '2 tbsp soy sauce',
+            '1 tbsp mirin',
             'Salt, to taste',
-            'Green onions, for garnish',
         ],
         steps: [
             'Heat sesame oil in a pot over medium heat.',
             'Add tofu and stir-fry lightly until golden.',
-            'Add carrot, daikon, potato, burdock, and mushrooms; sauté 3–4 minutes.',
-            'Pour in dashi stock and bring to a gentle boil.',
-            'Reduce to a simmer and cook 15–20 minutes, until vegetables are tender.',
-            'Add soy sauce, mirin, and salt to taste.',
-            'Serve hot, topped with green onions.',
+            'Add carrot, daikon, potato, and mushrooms; sauté for 3–4 minutes.',
+            'Pour in dashi and bring to a gentle boil.',
+            'Reduce to a simmer for 15–20 minutes until vegetables are tender.',
+            'Add soy sauce and mirin, then serve hot.',
         ],
     },
     {
@@ -65,15 +57,12 @@ const recipes = [
         name: '🍚 Tamago Kake Gohan (Egg Over Rice)',
         time: '3–5 minutes',
         servings: '1',
-        images: [
-            'https://images.unsplash.com/photo-1590080875831-9c9dbffb13f7',
-            'https://images.unsplash.com/photo-1633158829582-1a17f28ad61a',
-        ],
+        image: { uri: 'https://www.justonecookbook.com/wp-content/uploads/2024/04/Tamago-Kake-Gohan-Japanese-Egg-on-Rice-2613-II-1024x1536.jpg' },
         ingredients: [
             '1 hot bowl of cooked Japanese rice',
             '1 fresh egg',
             '1 teaspoon soy sauce',
-            'Optional: chopped green onions, sesame seeds, or nori strips',
+            'Optional: chopped green onions or sesame seeds',
         ],
         steps: [
             'Crack the egg into a small bowl.',
@@ -88,10 +77,7 @@ const recipes = [
         name: '🐟 Grilled Salmon (Shiozake)',
         time: '25–30 minutes',
         servings: '1',
-        images: [
-            'https://images.unsplash.com/photo-1562967916-eb82221dfb36',
-            'https://images.unsplash.com/photo-1617196034974-3a5d8dc6d6ea',
-        ],
+        image: { uri: 'https://sudachirecipes.com/wp-content/uploads/2022/08/salmon-shiozake-thumbnail.jpg' },
         ingredients: [
             '1 salmon fillet (skin-on)',
             '1/2 teaspoon sea salt',
@@ -100,7 +86,7 @@ const recipes = [
         steps: [
             'Pat the salmon dry and sprinkle salt evenly on both sides.',
             'Let it rest for 10–15 minutes.',
-            'Grill or pan-fry on medium heat, skin side first, until golden and crisp (3–4 minutes per side).',
+            'Grill or pan-fry on medium heat, skin side first, until golden and crisp (about 3–4 minutes per side).',
             'Serve with a lemon wedge and rice or miso soup.',
         ],
     },
@@ -109,50 +95,48 @@ const recipes = [
         name: '🍠 Sweet Potato (Yaki Imo)',
         time: '60–75 minutes',
         servings: '1',
-        images: [
-            'https://images.unsplash.com/photo-1619158401207-8c157b9e7d4e',
-            'https://images.unsplash.com/photo-1605478031600-f0f9588d3b72',
-        ],
+        image: { uri: 'https://www.justonecookbook.com/wp-content/uploads/2021/11/Baked-Japanese-Sweet-Potatoes-4369-II.jpg' },
         ingredients: [
             '1 Japanese sweet potato (Satsumaimo preferred)',
             'Optional: butter or honey',
         ],
         steps: [
             'Wash the sweet potato thoroughly (no need to peel).',
-            'Bake in the oven at 190°C (375°F) for 45–60 minutes, turning halfway.',
+            'Bake in the oven or toaster oven at 190°C (375°F) for 45–60 minutes, turning halfway.',
             'Once soft and caramelized, slice open and top with butter or honey if desired.',
             'Enjoy warm.',
         ],
     },
 ];
 
-const Breakfast = () => {
-    const renderRecipe = ({ item }) => (
-        <View style={styles.card}>
-            <Text style={styles.recipeTitle}>{item.name}</Text>
-            <Text style={styles.meta}>⏱ {item.time}   🍽 Servings: {item.servings}</Text>
+const Breakfast = ({ navigation }) => {
+const renderRecipe = ({ item }) => (
+    <View style={styles.card}>
+        <Text style={styles.recipeTitle}>{item.name}</Text>
+        <Text style={styles.meta}>⏱ {item.time}   🍽 Servings: {item.servings}</Text>
 
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.imageScroll}>
-                {item.images.map((img, index) => (
-                    <Image key={index} source={{ uri: img }} style={styles.recipeImage} />
-                ))}
-            </ScrollView>
+        <Image source={item.image} style={styles.recipeImage} />
 
-            <Text style={styles.sectionTitle}>Ingredients:</Text>
-            {item.ingredients.map((ingredient, index) => (
-                <Text key={index} style={styles.textItem}>• {ingredient}</Text>
-            ))}
+        <View style={styles.separator} />
 
-            <Text style={styles.sectionTitle}>Steps:</Text>
-            {item.steps.map((step, index) => (
-                <Text key={index} style={styles.textItem}>{index + 1}. {step}</Text>
-            ))}
-        </View>
-    );
+        <Text style={styles.sectionTitle}>Ingredients:</Text>
+        {item.ingredients.map((ingredient, index) => (
+            <Text key={index} style={styles.textItem}>• {ingredient}</Text>
+        ))}
+
+        <View style={styles.separator} />
+
+        <Text style={styles.sectionTitle}>Steps:</Text>
+        {item.steps.map((step, index) => (
+            <Text key={index} style={styles.textItem}>{index + 1}. {step}</Text>
+        ))}
+    </View>
+);
+
 
     return (
         <SafeAreaView style={styles.container}>
-            <Text style={styles.header}>🍱 Breakfast Recipes</Text>
+            <Text style={styles.header}>🍳 Breakfast Recipes</Text>
 
             <FlatList
                 data={recipes}
@@ -161,67 +145,32 @@ const Breakfast = () => {
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={{ paddingBottom: 100 }}
             />
+
+            {/* Bottom Navbar */}
+            <View style={styles.navbar}>
+                <TouchableOpacity
+                    style={styles.navItem}
+                    onPress={() => navigation.navigate('Home')}
+                >
+                    <Text style={styles.navEmoji}>🏠</Text>
+                    <Text style={styles.navText}>Home</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                    style={styles.navItem}
+                    onPress={() => navigation.navigate('Categories')}
+                >
+                    <Text style={styles.navEmoji}>🍱</Text>
+                    <Text style={styles.navText}>Categories</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={styles.navItem}>
+                    <Text style={styles.navEmoji}>❤️</Text>
+                    <Text style={styles.navText}>Favorites</Text>
+                </TouchableOpacity>
+            </View>
         </SafeAreaView>
     );
 };
 
 export default Breakfast;
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: '#FFF',
-        paddingHorizontal: 16,
-    },
-    header: {
-        color: '#B04646',
-        fontSize: 24,
-        fontWeight: '800',
-        textAlign: 'center',
-        marginVertical: 20,
-    },
-    card: {
-        backgroundColor: '#FFEAEA',
-        borderRadius: 16,
-        padding: 16,
-        marginBottom: 20,
-        shadowColor: '#000',
-        shadowOpacity: 0.1,
-        shadowOffset: { width: 0, height: 3 },
-        shadowRadius: 4,
-        elevation: 3,
-    },
-    recipeTitle: {
-        fontSize: 20,
-        fontWeight: '700',
-        color: '#B04646',
-        marginBottom: 5,
-    },
-    meta: {
-        fontSize: 13,
-        color: '#7A3E3E',
-        marginBottom: 10,
-    },
-    imageScroll: {
-        marginBottom: 10,
-    },
-    recipeImage: {
-        width: 180,
-        height: 120,
-        borderRadius: 12,
-        marginRight: 10,
-    },
-    sectionTitle: {
-        fontSize: 16,
-        fontWeight: '700',
-        color: '#B04646',
-        marginTop: 8,
-        marginBottom: 4,
-    },
-    textItem: {
-        fontSize: 14,
-        color: '#333',
-        marginLeft: 8,
-        marginBottom: 2,
-    },
-});

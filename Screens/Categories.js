@@ -1,51 +1,45 @@
 import React from 'react';
-import {
-    View,
-    Text,
-    StyleSheet,
-    FlatList,
-    TouchableOpacity,
-    SafeAreaView,
-} from 'react-native';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity, SafeAreaView, } from 'react-native';
 
 const categories = [
-    { id: '1', name: 'BREAKFAST RECIPES 🍳', screen: 'Breakfast' },
-    { id: '2', name: 'RICE BOWL RECIPES 🍚' },
-    { id: '3', name: 'RAMEN RECIPES 🍜' },
-    { id: '4', name: 'QUICK SNACKS RECIPES 🍘' },
-    { id: '5', name: 'SIDE DISHES RECIPES 🥢' },
-    { id: '6', name: 'DESSERT RECIPES 🍰' },
-    { id: '7', name: 'DRINKS RECIPES 🍵' },
+    { id: '1', name: '🍳 Breakfast Recipes ', screen: 'Breakfast' },
+    { id: '2', name: '🍚 Rice Bowl Recipes', screen: 'RiceBowl' },
+    { id: '3', name: '🍜 Ramen Recipes' },
+    { id: '4', name: '🍘 Quick Snacks Recipes' },
+    { id: '5', name: '🍤 Side Dishes Recipes' },
+    { id: '6', name: '🍰 Dessert Recipes' },
+    { id: '7', name: '🍵 Drinks Recipes' },
 ];
 
 const Categories = ({ navigation }) => {
+const handlePress = (item) => {
+    if (item.screen) {
+        navigation.navigate(item.screen);
+    }
+};
+
     const renderItem = ({ item }) => (
-        <TouchableOpacity
-            style={styles.card}
-            onPress={() => {
-                if (item.screen) {
-                    navigation.navigate(item.screen);
-                }
-            }}
-        >
-            <Text style={styles.name}>{item.name}</Text>
+        <TouchableOpacity style={styles.categoryCard} onPress={() => handlePress(item)}>
+            <Text style={styles.categoryText}>{item.name}</Text>
         </TouchableOpacity>
     );
 
     return (
         <SafeAreaView style={styles.container}>
-
-            <Text style={styles.title}>Categories</Text>
-
+            <View style={styles.header}>
+                <Text style={styles.title}>Categories 🍱</Text>
+                <Text style={styles.subtitle}>
+                    Explore all Japanese-inspired recipes by type!
+                </Text>
+            </View>
 
             <FlatList
                 data={categories}
                 renderItem={renderItem}
                 keyExtractor={(item) => item.id}
-                contentContainerStyle={{ paddingBottom: 100, paddingHorizontal: 16 }}
+                contentContainerStyle={styles.listContainer}
                 showsVerticalScrollIndicator={false}
             />
-
 
             <View style={styles.navbar}>
                 <TouchableOpacity
@@ -65,11 +59,6 @@ const Categories = ({ navigation }) => {
                     <Text style={styles.navEmoji}>❤️</Text>
                     <Text style={styles.navText}>Favorites</Text>
                 </TouchableOpacity>
-
-                <TouchableOpacity style={styles.navItem}>
-                    <Text style={styles.navEmoji}>🔖</Text>
-                    <Text style={styles.navText}>Saved</Text>
-                </TouchableOpacity>
             </View>
         </SafeAreaView>
     );
@@ -82,23 +71,42 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: '#FFFFFF',
     },
+    header: {
+        borderBottomLeftRadius: 20,
+        borderBottomRightRadius: 20,
+        paddingVertical: 25,
+        paddingHorizontal: 16,
+        alignItems: 'center',
+    },
     title: {
         color: '#B04646',
-        fontSize: 22,
-        fontWeight: '700',
-        marginVertical: 20,
+        fontSize: 24,
+        fontWeight: '800',
+        marginBottom: 4,
+    },
+    subtitle: {
+        color: '#7A3E3E',
+        fontSize: 14,
         textAlign: 'center',
     },
-    card: {
+    listContainer: {
+        padding: 16,
+        paddingBottom: 100,
+    },
+    categoryCard: {
         backgroundColor: '#B04646',
         borderRadius: 16,
-        paddingVertical: 25,
-        paddingHorizontal: 10,
+        paddingVertical: 22,
         alignItems: 'center',
         justifyContent: 'center',
-        marginBottom: 16,
+        marginBottom: 14,
+        shadowColor: '#000',
+        shadowOpacity: 0.15,
+        shadowOffset: { width: 0, height: 2 },
+        shadowRadius: 4,
+        elevation: 3,
     },
-    name: {
+    categoryText: {
         color: '#FFFFFF',
         fontSize: 16,
         fontWeight: '600',
@@ -114,6 +122,8 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         backgroundColor: '#B04646',
         height: 70,
+        borderTopWidth: 0.5,
+        borderTopColor: '#FFFFFF',
     },
     navItem: {
         alignItems: 'center',

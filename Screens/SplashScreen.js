@@ -5,7 +5,7 @@ const SplashScreen = ({ navigation }) => {
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.content}>
-                <Text style={styles.logo}>SNACKURAI</Text>
+                <Text style={styles.logo}>SNACKURAI 🥢</Text>
 
                 <View style={styles.imageContainer}>
                     <Image

@@ -1,44 +1,123 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, ScrollView, Image } from 'react-native';
 
 const Homepage = ({ navigation }) => {
     return (
         <SafeAreaView style={styles.container}>
-
             <ScrollView contentContainerStyle={styles.scrollContent}>
-
-                <Text style={styles.title}>Welcome to Snackurai</Text>
-                <Text style={styles.subtitle}>
-                    Discover your next favorite Japanese recipe!
-                </Text>
-
+                <View style={styles.headerContainer}>
+                    <Text style={styles.title}>Welcome to Snackurai 🥢</Text>
+                    <Text style={styles.subtitle}>
+                        Discover your next favorite Japanese recipe!
+                    </Text>
+                </View>
 
                 <View style={styles.sectionHeader}>
-                    <Text style={styles.sectionTitle}>Categories</Text>
+                    <Text style={styles.sectionTitle}>🍱 Categories</Text>
                     <TouchableOpacity onPress={() => navigation.navigate('Categories')}>
                         <Text style={styles.seeAll}>See All →</Text>
                     </TouchableOpacity>
                 </View>
 
-
                 <View style={styles.categoryRow}>
-                    <TouchableOpacity style={styles.categoryCard}>
-                        <Text style={styles.categoryText}>🍜 Ramen</Text>
+                    <TouchableOpacity
+                        style={styles.categoryCard}
+                        onPress={() => navigation.navigate('Breakfast')}
+                    >
+                        <Text style={styles.categoryEmoji}>🍳</Text>
+                        <Text style={styles.categoryText}>Breakfast</Text>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.categoryCard}>
-                        <Text style={styles.categoryText}>🍚 Rice Bowl</Text>
+
+                    <TouchableOpacity
+                        style={styles.categoryCard}
+                        onPress={() => navigation.navigate('RiceBowl')}
+                    >
+                        <Text style={styles.categoryEmoji}>🍚</Text>
+                        <Text style={styles.categoryText}>Rice Bowl</Text>
                     </TouchableOpacity>
                 </View>
 
-
-                <View style={styles.sectionHeader}>
-                    <Text style={styles.sectionTitle}>Featured Recipes</Text>
+                <View style={styles.featuredSection}>
+                    <Text style={styles.sectionTitle}>Featured Recipes 👨🏻‍🍳</Text>
                 </View>
-                <View style={styles.featuredCard}>
-                    <Text style={styles.featuredText}>🍥 Shoyu Ramen</Text>
+
+                <View style={styles.featuredContainer}>
+                    <Image
+                        source={require('../Assets/misosoup.jpg')}
+                        style={styles.featuredImage}
+                        resizeMode="cover"
+                    />
+                    <View style={styles.featuredTextContainer}>
+                        <Text style={styles.featuredText}>🍲 Miso Soup</Text>
+                    </View>
+                </View>
+
+                <View style={styles.featuredContainer}>
+                    <Image
+                        source={require('../Assets/gyudon.jpg')}
+                        style={styles.featuredImage}
+                        resizeMode="cover"
+                    />
+                    <View style={styles.featuredTextContainer}>
+                        <Text style={styles.featuredText}>🥩 Gyudon</Text>
+                    </View>
+                </View>
+
+                <View style={styles.featuredContainer}>
+                    <Image
+                        source={require('../Assets/shoyuramen.jpg')}
+                        style={styles.featuredImage}
+                        resizeMode="cover"
+                    />
+                    <View style={styles.featuredTextContainer}>
+                        <Text style={styles.featuredText}>🍜 Shoyu Ramen</Text>
+                    </View>
+                </View>
+
+                <View style={styles.featuredContainer}>
+                    <Image
+                        source={require('../Assets/takoyaki.jpg')}
+                        style={styles.featuredImage}
+                        resizeMode="cover"
+                    />
+                    <View style={styles.featuredTextContainer}>
+                        <Text style={styles.featuredText}>🐙 Takoyaki</Text>
+                    </View>
+                </View>
+
+                <View style={styles.featuredContainer}>
+                    <Image
+                        source={require('../Assets/tamagoyaki.jpg')}
+                        style={styles.featuredImage}
+                        resizeMode="cover"
+                    />
+                    <View style={styles.featuredTextContainer}>
+                        <Text style={styles.featuredText}>🥚 Tamagoyaki</Text>
+                    </View>
+                </View>
+
+                <View style={styles.featuredContainer}>
+                    <Image
+                        source={require('../Assets/namachoco.jpg')}
+                        style={styles.featuredImage}
+                        resizeMode="cover"
+                    />
+                    <View style={styles.featuredTextContainer}>
+                        <Text style={styles.featuredText}>🍫 Nama Chocolate</Text>
+                    </View>
+                </View>
+
+                <View style={styles.featuredContainer}>
+                    <Image
+                        source={require('../Assets/matchalatte.jpg')}
+                        style={styles.featuredImage}
+                        resizeMode="cover"
+                    />
+                    <View style={styles.featuredTextContainer}>
+                        <Text style={styles.featuredText}>🍵 Matcha Latte</Text>
+                    </View>
                 </View>
             </ScrollView>
-
 
             <View style={styles.navbar}>
                 <TouchableOpacity style={styles.navItem}>
@@ -58,11 +137,6 @@ const Homepage = ({ navigation }) => {
                     <Text style={styles.navEmoji}>❤️</Text>
                     <Text style={styles.navText}>Favorites</Text>
                 </TouchableOpacity>
-
-                <TouchableOpacity style={styles.navItem}>
-                    <Text style={styles.navEmoji}>🔖</Text>
-                    <Text style={styles.navText}>Saved</Text>
-                </TouchableOpacity>
             </View>
         </SafeAreaView>
     );
@@ -80,41 +154,39 @@ const styles = StyleSheet.create({
         paddingBottom: 100,
         paddingTop: 20,
     },
-    header: {
-        backgroundColor: '#B04646',
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        paddingVertical: 20,
+    headerContainer: {
+        backgroundColor: '#FBEAEA',
+        borderRadius: 20,
+        paddingVertical: 25,
         paddingHorizontal: 20,
-        width: '100%',
-    },
-    headerIcon: {
-        fontSize: 22,
-        color: '#FFFFFF',
+        shadowColor: '#000',
+        shadowOpacity: 0.15,
+        shadowOffset: { width: 0, height: 2 },
+        shadowRadius: 5,
+        elevation: 3,
+        marginBottom: 25,
     },
     title: {
         color: '#B04646',
-        fontSize: 22,
-        fontWeight: '700',
-        marginTop: 20,
+        fontSize: 26,
+        fontWeight: '800',
+        marginBottom: 6,
     },
     subtitle: {
         color: '#7A3E3E',
-        fontSize: 14,
-        marginBottom: 20,
+        fontSize: 16,
+        fontWeight: '400',
     },
     sectionHeader: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        marginTop: 10,
         marginBottom: 10,
     },
     sectionTitle: {
         color: '#B04646',
         fontSize: 18,
-        fontWeight: '600',
+        fontWeight: '700',
     },
     seeAll: {
         color: '#B04646',
@@ -124,30 +196,64 @@ const styles = StyleSheet.create({
     categoryRow: {
         flexDirection: 'row',
         justifyContent: 'space-between',
+        alignItems: 'stretch',
+        marginBottom: 35,
+        gap: 8,
     },
     categoryCard: {
-        backgroundColor: '#B04646',
-        borderRadius: 16,
-        paddingVertical: 30,
         flex: 1,
+        backgroundColor: '#B04646',
+        borderRadius: 20,
+        justifyContent: 'center',
         alignItems: 'center',
-        margin: 4,
+        paddingVertical: 35,
+        marginHorizontal: 4,
+        shadowColor: '#000',
+        shadowOpacity: 0.15,
+        shadowOffset: { width: 0, height: 2 },
+        shadowRadius: 4,
+        elevation: 3,
+    },
+    categoryEmoji: {
+        fontSize: 34,
+        marginBottom: 6,
     },
     categoryText: {
         color: '#FFFFFF',
-        fontWeight: '600',
+        fontWeight: '700',
+        fontSize: 16,
+        textAlign: 'center',
     },
-    featuredCard: {
-        backgroundColor: '#B04646',
-        borderRadius: 16,
-        paddingVertical: 30,
-        paddingHorizontal: 20,
+    featuredSection: {
         marginTop: 10,
+        marginBottom: 10,
+    },
+    featuredContainer: {
+        marginTop: 15, 
+        borderRadius: 16,
+        overflow: 'hidden',
+        backgroundColor: '#FFF',
+        shadowColor: '#000',
+        shadowOpacity: 0.15,
+        shadowOffset: { width: 0, height: 2 },
+        shadowRadius: 4,
+        elevation: 3,
+    },
+    featuredImage: {
+        width: '100%',
+        height: 300,
+    },
+    featuredTextContainer: {
+        backgroundColor: '#B04646',
+        paddingVertical: 12,
+        alignItems: 'center',
+        borderBottomLeftRadius: 16,
+        borderBottomRightRadius: 16,
     },
     featuredText: {
         color: '#FFFFFF',
-        fontWeight: '600',
-        fontSize: 14,
+        fontWeight: '700',
+        fontSize: 16,
     },
     navbar: {
         position: 'absolute',
