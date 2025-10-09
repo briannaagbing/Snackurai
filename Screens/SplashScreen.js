@@ -23,7 +23,7 @@ const SplashScreen = ({ navigation }) => {
 
                 <TouchableOpacity
                     style={styles.button}
-                    onPress={() => navigation.navigate('Home')}
+                    onPress={() => navigation.replace('Home')} 
                 >
                     <Text style={styles.buttonText}>Get Started →</Text>
                 </TouchableOpacity>
@@ -49,9 +49,7 @@ const styles = StyleSheet.create({
         fontSize: 18,
         color: '#FFF',
         fontWeight: '600',
-        alignSelf: 'flex-start',
         marginBottom: 40,
-        alignSelf: 'center',
     },
     imageContainer: {
         alignItems: 'center',

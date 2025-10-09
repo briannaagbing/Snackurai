@@ -8,13 +8,15 @@ import Breakfast from './Screens/Breakfast';
 import RiceBowl from './Screens/RiceBowl';
 import Ramen from './Screens/Ramen';
 import QuickSnacks from './Screens/QuickSnacks';
+import SplashScreen from './Screens/SplashScreen'; 
 
 const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="Home" screenOptions={NavigationStyles}>
+      <Stack.Navigator initialRouteName="Splash" screenOptions={NavigationStyles}>
+        <Stack.Screen name="Splash" component={SplashScreen} options={{ headerShown: false }}/>
         <Stack.Screen name="Home" component={Homepage} options={{ title: 'Snackurai 🥢' }}/>
         <Stack.Screen name="Categories" component={Categories} options={{ title: 'Snackurai 🥢' }}/>
         <Stack.Screen name="Breakfast" component={Breakfast} options={{ title: 'Snackurai 🥢' }}/>
