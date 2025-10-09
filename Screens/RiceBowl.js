@@ -1,20 +1,11 @@
 import React from 'react';
-import {
-    View,
-    Text,
-    StyleSheet,
-    FlatList,
-    Image,
-    SafeAreaView,
-    TouchableOpacity,
-    ScrollView,
-} from 'react-native';
+import { View, Text,FlatList, Image, SafeAreaView, TouchableOpacity } from 'react-native';
 import styles from '../Styles/RiceBowlStyles';
 
 const recipes = [
     {
         id: '1',
-        name: '🥢 Gyudon (Japanese Beef Rice Bowl)',
+        name: '🥩 Gyudon (Japanese Beef Rice Bowl)',
         time: '25–30 minutes',
         servings: '2',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2024/11/Gyudon-7476-II-1024x1536.jpg',
@@ -42,7 +33,7 @@ const recipes = [
         name: '🍗 Oyakodon (Chicken and Egg Rice Bowl)',
         time: '20–25 minutes',
         servings: '2',
-        image: 'https://images.unsplash.com/photo-1604328698692-df3e96b9eb1b',
+        image: 'https://www.justonecookbook.com/wp-content/uploads/2022/10/Oyakodon-0595-II-1024x1536.jpg',
         ingredients: [
             '1 chicken thigh (cut bite-sized)',
             '1/2 onion (thinly sliced)',
@@ -68,7 +59,7 @@ const recipes = [
         name: '🐷 Katsudon (Pork Cutlet Bowl)',
         time: '30–35 minutes',
         servings: '2',
-        image: 'https://images.unsplash.com/photo-1598511723985-4e2e0f6b8ff1',
+        image: 'https://www.justonecookbook.com/wp-content/uploads/2025/02/Katsudon-Pork-Cutlet-Rice-Bowl-0402-II-1024x1536.jpg',
         ingredients: [
             '1 pork loin (150–200 g)',
             'Salt & pepper',
@@ -94,7 +85,7 @@ const recipes = [
         name: '🐟 Salmon Donburi (Sake Don)',
         time: '15–20 minutes',
         servings: '1–2',
-        image: 'https://images.unsplash.com/photo-1589308078055-10de6ba2a7a0',
+        image: 'https://sudachirecipes.com/wp-content/uploads/2020/01/salmon-sashimi-bowl-sq.jpg',
         ingredients: [
             '1 cup cooked sushi rice',
             '100 g salmon (grilled or sashimi-grade)',
@@ -113,23 +104,32 @@ const recipes = [
     },
     {
         id: '5',
-        name: '🐙 Takoyaki Don (Octopus Rice Bowl)',
-        time: '25–30 minutes',
+        name: '🍆 Soy-Glazed Eggplant Donburi',
+        time: '30 minutes',
         servings: '2',
-        image: 'https://images.unsplash.com/photo-1623060168224-9c631d9b28c5',
+        image: 'https://www.justonecookbook.com/wp-content/uploads/2020/04/Soy-Glazed-Eggplant-Donburi-0772-I.jpg',
         ingredients: [
-            '6–8 takoyaki pieces',
-            '2 bowls steamed rice',
-            '2 tbsp takoyaki sauce',
-            '1 tbsp Japanese mayo',
-            'Nori strips & bonito flakes',
-            'Green onions & pickled ginger (optional)',
+            '2 medium Japanese or Chinese eggplants (or 1 large globe eggplant)',
+            '2 tbsp vegetable oil (or sesame oil for more flavor)',
+            'Salt (to taste)',
+            '2 tbsp soy sauce',
+            '1 tbsp mirin (or 1 tbsp honey + 1 tsp rice vinegar as a substitute)',
+            '1 tbsp sake (optional; or replace with water)',
+            '1 tsp sugar',
+            '1 tsp grated ginger (optional)',
+            '1 tsp cornstarch mixed with 2 tsp water (optional, for thickening)',
+            '2 cups cooked Japanese rice',
+            '1 green onion, finely sliced',
+            '1 tsp sesame seeds',
+            'Optional: pickled ginger or nori strips for garnish',
         ],
         steps: [
-            'Warm rice and place in bowls.',
-            'Reheat takoyaki until crisp outside.',
-            'Arrange on rice and drizzle with sauce and mayo.',
-            'Top with bonito flakes, nori, and green onions.',
+            'Cut eggplants into bite-sized wedges or half-moon slices. Lightly salt and let sit for 5 minutes, then pat dry.',
+            'In a small bowl, mix soy sauce, mirin, sake, sugar, and grated ginger. Add cornstarch slurry if you prefer a thicker glaze.',
+            'Heat oil in a skillet over medium-high heat. Cook the eggplant for 5–7 minutes, turning until tender and golden.',
+            'Pour the soy glaze over the eggplant and stir until coated and slightly thickened (1–2 minutes).',
+            'Serve over warm rice. Garnish with green onions, sesame seeds, and optional pickled ginger or nori strips.',
+            'Enjoy warm and savory!',
         ],
     },
 ];

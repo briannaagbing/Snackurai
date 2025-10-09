@@ -1,0 +1,217 @@
+import React from 'react';
+import { View, Text, FlatList, Image, SafeAreaView, TouchableOpacity } from 'react-native';
+import styles from '../Styles/RamenStyles';
+
+const recipes = [
+    {
+        id: '1',
+        name: '⛩️ Shoyu Ramen (Soy Sauce Ramen)',
+        time: '45–60 minutes',
+        servings: '2',
+        image: 'https://www.justonecookbook.com/wp-content/uploads/2023/04/Shoyu-Ramen-8285-II-1024x1536.jpg',
+        ingredients: [
+            '4 cups (1 liter) chicken stock or dashi',
+            '1 ½ tablespoons soy sauce',
+            '1 tablespoon sake',
+            '1 tablespoon mirin',
+            '1 teaspoon sesame oil',
+            '1 clove garlic, minced',
+            '1 small piece ginger, sliced',
+            '1 teaspoon sugar',
+            '2 servings ramen noodles',
+            '2 soft-boiled eggs (ajitsuke tamago)',
+            '2 slices chashu (braised pork belly) or cooked chicken',
+            'Menma (bamboo shoots)',
+            'Green onions, finely sliced',
+            'Nori (seaweed sheets)',
+        ],
+        steps: [
+            'Prepare the broth: In a pot, heat sesame oil and sauté garlic and ginger until fragrant.',
+            'Add chicken stock, soy sauce, sake, mirin, and sugar.',
+            'Simmer for 20 minutes, then strain if desired.',
+            'Cook the noodles according to package instructions.',
+            'Drain and divide noodles evenly into serving bowls.',
+            'Pour hot broth over noodles.',
+            'Arrange chashu, eggs, menma, green onions, and nori on top.',
+            'Serve immediately while steaming hot.',
+        ],
+    },
+    {
+        id: '2',
+        name: '🍥 Miso Ramen',
+        time: '45–55 minutes',
+        servings: '2',
+        image: 'https://www.justonecookbook.com/wp-content/uploads/2019/05/Miso-Ramen-II.jpg',
+        ingredients: [
+            '4 cups (1 liter) chicken or pork broth',
+            '2 tablespoons miso paste (red or mixed)',
+            '1 tablespoon soy sauce',
+            '1 tablespoon mirin',
+            '1 tablespoon sake',
+            '1 teaspoon sesame oil',
+            '1 clove garlic, minced',
+            '1 small piece ginger, minced',
+            '1 teaspoon sugar',
+            '2 servings ramen noodles',
+            '2 slices chashu (braised pork) or cooked chicken',
+            '1/2 cup corn kernels',
+            '1/2 cup bean sprouts',
+            'Green onions, finely chopped',
+            'Nori (seaweed sheets)',
+            'Soft-boiled egg (optional)',
+        ],
+        steps: [
+            'Heat sesame oil in a pot and sauté garlic and ginger until fragrant.',
+            'Add miso paste, soy sauce, mirin, sake, and sugar; stir to combine.',
+            'Pour in broth and simmer for 20–25 minutes.',
+            'Cook noodles separately and divide into bowls.',
+            'Pour hot miso broth over noodles.',
+            'Top with chashu, corn, bean sprouts, green onions, and nori.',
+            'Add a soft-boiled egg if desired and serve hot.',
+        ],
+    },
+    {
+        id: '3',
+        name: '🐷 Tonkotsu Ramen (Simplified Version)',
+        time: '1 hour',
+        servings: '1',
+        image: 'https://www.justonecookbook.com/wp-content/uploads/2025/05/Easy-Tonkotsu-Ramen-Recipe-8642-I-1-1200x800.jpg',
+        ingredients: [
+            '1 serving ramen noodles',
+            '2 cups pork broth (use tonkotsu soup base or pork bone broth packet)',
+            '1 tablespoon soy sauce',
+            '1 teaspoon garlic oil (mayu) or sesame oil',
+            'Toppings:',
+            'Chashu pork',
+            'Green onions',
+            'Boiled egg',
+            'Black garlic oil',
+        ],
+        steps: [
+            'Heat pork broth in a pot and season with soy sauce and garlic oil.',
+            'Cook ramen noodles, drain, and place in a bowl.',
+            'Pour hot broth over noodles.',
+            'Add toppings like pork slices and eggs.',
+            'Serve with extra sesame oil for depth.',
+        ],
+    },
+    {
+        id: '4',
+        name: '🧂 Shio Ramen (Salt Ramen)',
+        time: '20–25 minutes',
+        servings: '1',
+        image: 'https://www.justonecookbook.com/wp-content/uploads/2022/08/Shio-Ramen-9487-II.jpg',
+        ingredients: [
+            '1 serving ramen noodles',
+            '2 cups chicken broth',
+            '1 teaspoon salt (adjust to taste)',
+            '1 tablespoon soy sauce',
+            '1 teaspoon sesame oil',
+            '1/2 teaspoon minced garlic',
+            'Chicken slices',
+            'Corn',
+            'Boiled egg',
+            'Green onions',
+        ],
+        steps: [
+            'In a pot, combine chicken broth, garlic, salt, soy sauce, and sesame oil.',
+            'Simmer gently for 3–5 minutes.',
+            'Add cooked ramen noodles into a bowl.',
+            'Pour broth over noodles.',
+            'Garnish with toppings and serve hot.',
+        ],
+    },
+    {
+        id: '5',
+        name: '🌶️ Spicy Ramen (Tantanmen Style)',
+        time: '30–40 minutes',
+        servings: '1',
+        image: 'https://www.justonecookbook.com/wp-content/uploads/2023/03/Tan-Tan-Ramen-6841-II-1024x1536.jpg',
+        ingredients: [
+            '1 serving ramen noodles',
+            '2 cups chicken or pork broth',
+            '1 tablespoon miso paste',
+            '1 tablespoon soy sauce',
+            '1 tablespoon chili paste or chili oil',
+            '1 teaspoon sesame paste or peanut butter (for creaminess)',
+            'Ground pork',
+            'Bok choy',
+            'Green onions',
+            'Sesame seeds',
+        ],
+        steps: [
+            'Sauté ground pork with chili oil until browned.',
+            'In a pot, mix broth, miso paste, soy sauce, and sesame paste; bring to a simmer.',
+            'Cook noodles and place them in a bowl.',
+            'Pour hot soup over noodles.',
+            'Top with ground pork, bok choy, and sesame seeds.',
+            'Drizzle extra chili oil on top for a spicy kick.',
+        ],
+    },
+];
+
+const Ramen = ({ navigation }) => {
+    const renderRecipe = ({ item }) => (
+        <View style={styles.card}>
+            <Text style={styles.recipeTitle}>{item.name}</Text>
+            <Text style={styles.meta}>
+                ⏱ {item.time}   🍽 Servings: {item.servings}
+            </Text>
+
+            <Image source={{ uri: item.image }} style={styles.recipeImage} />
+
+            <View style={styles.divider} />
+
+            <Text style={styles.sectionTitle}>Ingredients:</Text>
+            {item.ingredients.map((ingredient, index) => (
+                <Text key={index} style={styles.textItem}>• {ingredient}</Text>
+            ))}
+
+            <View style={styles.spacer} />
+
+            <View style={styles.divider} />
+
+            <Text style={styles.sectionTitle}>Steps:</Text>
+            {item.steps.map((step, index) => (
+                <Text key={index} style={styles.textItem}>{index + 1}. {step}</Text>
+            ))}
+        </View>
+    );
+
+    return (
+        <SafeAreaView style={styles.container}>
+            <View style={styles.headerContainer}>
+                <Text style={styles.headerEmoji}>🍜</Text>
+                <Text style={styles.headerTitle}>Ramen Recipes</Text>
+                <Text style={styles.headerSubtitle}>Authentic Japanese noodle soups 🍥</Text>
+            </View>
+
+            <FlatList
+                data={recipes}
+                renderItem={renderRecipe}
+                keyExtractor={(item) => item.id}
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={{ paddingBottom: 100 }}
+            />
+
+            <View style={styles.navbar}>
+                <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Home')}>
+                    <Text style={styles.navEmoji}>🏠</Text>
+                    <Text style={styles.navText}>Home</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Categories')}>
+                    <Text style={styles.navEmoji}>🍱</Text>
+                    <Text style={styles.navText}>Categories</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={styles.navItem}>
+                    <Text style={styles.navEmoji}>❤️</Text>
+                    <Text style={styles.navText}>Favorites</Text>
+                </TouchableOpacity>
+            </View>
+        </SafeAreaView>
+    );
+};
+
+export default Ramen;

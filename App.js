@@ -6,6 +6,7 @@ import Categories from './Screens/Categories';
 import NavigationStyles from './Styles/AppStyles';
 import Breakfast from './Screens/Breakfast';
 import RiceBowl from './Screens/RiceBowl';
+import Ramen from './Screens/Ramen';
 
 const Stack = createNativeStackNavigator();
 
@@ -17,6 +18,7 @@ export default function App() {
         <Stack.Screen name="Categories" component={Categories} options={{ title: 'Snackurai 🥢' }}/>
         <Stack.Screen name="Breakfast" component={Breakfast} options={{ title: 'Snackurai 🥢' }}/>
         <Stack.Screen name="RiceBowl" component={RiceBowl} options={{ title: 'Snackurai 🥢' }}/>
+        <Stack.Screen name="Ramen" component={Ramen} options={{ title: 'Snackurai 🥢' }}/>
       </Stack.Navigator>
     </NavigationContainer>
   );
