@@ -8,7 +8,11 @@ const recipes = [
         name: '🥩 Gyudon ',
         time: '25–30 minutes',
         servings: '2',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2024/11/Gyudon-7476-II-1024x1536.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2024/11/Gyudon-7476-II-1024x1536.jpg' },
+            { uri: 'https://thedomesticman.com/wp-content/uploads/2016/09/img_9926.jpg' },
+            { uri: 'https://christieathome.com/wp-content/uploads/2025/04/Gyudon13.jpg' }
+        ],
         description: 'Japanese Beef Rice Bowl, a hearty bowl of rice topped with thinly sliced beef and onions simmered in a savory-sweet sauce.',
         ingredients: [
             '200 g thinly sliced beef (ribeye or chuck, sukiyaki cut)',
@@ -34,7 +38,11 @@ const recipes = [
         name: '🍗 Oyakodon',
         time: '20–25 minutes',
         servings: '2',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2022/10/Oyakodon-0595-II-1024x1536.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2022/10/Oyakodon-0595-II-1024x1536.jpg' },
+            { uri: 'https://int.japanesetaste.com/cdn/shop/articles/how-to-make-oyakodon-chicken-and-egg-rice-bowl-at-home-japanese-taste.jpg?v=1737982261&width=5760' },
+            { uri: 'https://www.okonomikitchen.com/wp-content/uploads/2024/09/oyakodon-recipe-Japanese-chicken-and-egg-rice-bowl.jpg' }
+        ],
         description: 'Chicken and Egg Rice Bowl, a comforting bowl of rice topped with chicken, onions, and eggs simmered in a savory sauce.',
         ingredients: [
             '1 chicken thigh (cut bite-sized)',
@@ -61,7 +69,11 @@ const recipes = [
         name: '🐷 Katsudon',
         time: '30–35 minutes',
         servings: '2',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2025/02/Katsudon-Pork-Cutlet-Rice-Bowl-0402-II-1024x1536.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2025/02/Katsudon-Pork-Cutlet-Rice-Bowl-0402-II-1024x1536.jpg' },
+            { uri: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Katsudon_001.jpg/1200px-Katsudon_001.jpg' },
+            { uri: 'https://sudachirecipes.com/wp-content/uploads/2020/04/katsudon-sqr.jpg' }
+        ],
         description: 'Pork Cutlet Bowl, A delicious rice bowl topped with a crispy pork cutlet simmered in a savory-sweet sauce with onions and eggs.',
         ingredients: [
             '1 pork loin (150–200 g)',
@@ -88,7 +100,11 @@ const recipes = [
         name: '🐟 Sake Don',
         time: '15–20 minutes',
         servings: '1–2',
-        image: 'https://sudachirecipes.com/wp-content/uploads/2020/01/salmon-sashimi-bowl-sq.jpg',
+        images: [
+            { uri: 'https://sudachirecipes.com/wp-content/uploads/2020/01/salmon-sashimi-bowl-sq.jpg' },
+            { uri: 'https://i0.wp.com/unfussyepicure.com/wp-content/uploads/2015/04/sake-don-1.jpg?fit=1200%2C900&ssl=1' },
+            { uri: 'https://preview.redd.it/qhseu4dcp6q11.jpg?width=1080&crop=smart&auto=webp&s=f62c08da0462e738235c7a85a2ca27f6c9a85c56' }
+        ],
         description: 'Salmon Sashimi Rice Bowl, A simple and fresh rice bowl topped with slices of raw salmon, nori, and a drizzle of soy sauce and sesame oil.',
         ingredients: [
             '1 cup cooked sushi rice',
@@ -111,7 +127,11 @@ const recipes = [
         name: '🍆 Soy-Glazed Eggplant Donburi',
         time: '30 minutes',
         servings: '2',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2020/04/Soy-Glazed-Eggplant-Donburi-0772-I.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2020/04/Soy-Glazed-Eggplant-Donburi-0772-I.jpg' },
+            { uri: 'https://d1yfn1dfres2va.cloudfront.net/012/d7/46/d746ce0eb17b3680857f2d34c41974b1_social01.jpg' },
+            { uri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpvp8uTbMGqi4wz9210lRckKnGIhG5BGDVxA&s' }
+        ],
         description: 'A savory and satisfying rice bowl topped with tender eggplant glazed in a flavorful soy-based sauce, garnished with green onions and sesame seeds.',
         ingredients: [
             '2 medium Japanese or Chinese eggplants (or 1 large globe eggplant)',
@@ -142,7 +162,7 @@ const recipes = [
 const Ricebowl = ({ navigation }) => {
     const renderRecipe = ({ item }) => (
         <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('RecipeDetail', { recipe: item })}>
-            <Image source={{ uri: item.image }} style={styles.recipeImage} />
+            <Image source={item.images[0]} style={styles.recipeImage} />
             <Text style={styles.recipeTitle}>{item.name}</Text>
         </TouchableOpacity>
     );

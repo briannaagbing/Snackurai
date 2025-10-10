@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text,FlatList, Image, SafeAreaView, TouchableOpacity } from 'react-native';
+import { View, Text, FlatList, Image, SafeAreaView, TouchableOpacity } from 'react-native';
 import styles from '../Styles/RecipeStyles';
 
 const recipes = [
@@ -8,7 +8,11 @@ const recipes = [
         name: 'Tamagoyaki',
         time: '10–12 minutes',
         servings: '2',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2012/03/Tamagoyaki-IV.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2012/03/Tamagoyaki-IV.jpg' },
+            { uri: 'https://static01.nyt.com/images/2019/07/16/dining/kwr-tamagoyaki/kwr-tamagoyaki-threeByTwoLargeAt2X.jpg' },
+            { uri: 'https://www.simplyrecipes.com/thmb/Ev1mo-qks2PaXRiDVLx9mXYn62I=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Simply-Recipes-Tamagoyaki-LEAD-10-ca5d4495f3184f73969f8f66cf84dc6d.jpg' }
+        ],
         description: 'Japanese Rolled Omelette, a slightly sweet and savory layered omelette made by rolling together several thin layers of cooked egg, perfect for breakfast or as a side dish.',
         ingredients: [
             '2 eggs',
@@ -30,7 +34,11 @@ const recipes = [
         name: 'Japanese Roasted Kabocha Squash',
         time: '35–40 minutes',
         servings: '3-4',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2022/11/Roasted-Kabocha-1111-II-800x1200.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2022/11/Roasted-Kabocha-1111-II-800x1200.jpg' },
+            { uri: 'https://cdn.loveandlemons.com/wp-content/uploads/2021/10/kabocha-squash-recipe.jpg' },
+            { uri: 'https://www.foodandwine.com/thmb/lW20OTOy-kiB6nEBvmtp9OfSyGU=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/roasted-kabocha-with-maple-syrup-and-ginger-XL-RECIPE1116_0-5fba406021f045949f4a848f4b0fb498.jpg' }
+        ],
         description: 'A simple and delicious side dish featuring kabocha squash, roasted to bring out its natural sweetness and enhanced with a savory glaze of soy sauce and mirin.',
         ingredients: [
             '½ medium kabocha squash (about 600 g / 1.3 lb)',
@@ -57,7 +65,11 @@ const recipes = [
         name: 'Sunomono',
         time: '10 minutes',
         servings: '2',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2023/07/Japanese-Cucumber-Salad-Sunomono-0734-II-800x1200.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2023/07/Japanese-Cucumber-Salad-Sunomono-0734-II-800x1200.jpg' },
+            { uri: 'https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/sunomono-thumbnail.jpg' },
+            { uri: 'https://www.foodandwine.com/thmb/ftb36LTJR8xP8HFYSv5IlV4gBE0=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/sunomono-FT-RECIPE0325-c1125f6b7d054c0b8131164e83fe7cf0.jpg' }
+        ],
         description: 'Japanese Cucumber Salad, a light and refreshing side dish made with thinly sliced cucumbers dressed in a tangy mixture of rice vinegar, sugar, and soy sauce, perfect for cleansing the palate.',
         ingredients: [
             '1 cucumber (thinly sliced)',
@@ -79,7 +91,11 @@ const recipes = [
         name: 'Nasu Dengaku',
         time: '15–20 minutes',
         servings: '2',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2025/02/Miso-Glazed-Eggplant-3360-II-800x1200.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2025/02/Miso-Glazed-Eggplant-3360-II-800x1200.jpg' },
+            { uri: 'https://www.chopstickchronicles.com/wp-content/uploads/2016/04/Nasu-Dengaku-update-31.jpg' },
+            { uri: 'https://asianinspirations.com.au/wp-content/uploads/2020/12/R00277-Nasu-Dengaku-Miso.jpg' }
+        ],
         description: 'Miso-Glazed Eggplant, a savory and slightly sweet Japanese side dish featuring tender eggplant halves topped with a rich miso glaze, perfect for complementing any meal.',
         ingredients: [
             '1 eggplant (halved lengthwise)',
@@ -103,7 +119,11 @@ const recipes = [
         name: 'Horenso No Goma-ae',
         time: '8 minutes',
         servings: '2',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2023/03/Goma-Dare-Sesame-Sauce-7016-II-800x1200.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2023/03/Goma-Dare-Sesame-Sauce-7016-II-800x1200.jpg' },
+            { uri: 'https://www.storyofakitchen.com/images/2017/05/spinach-gomaae.jpg' },
+            { uri: 'https://thesidesmith.com/wp-content/uploads/2024/11/Japanese-Sesame-Spinach-Salad-Recipe.jpg' }
+        ],
         description: 'Spinach with Sesame Dressing, a simple and nutritious Japanese side dish featuring blanched spinach tossed in a flavorful sesame dressing made from ground sesame seeds, soy sauce, and sugar.',
         ingredients: [
             '1 bunch spinach',
@@ -124,7 +144,7 @@ const recipes = [
 const SideDishes = ({ navigation }) => {
     const renderRecipe = ({ item }) => (
         <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('RecipeDetail', { recipe: item })}>
-            <Image source={{ uri: item.image }} style={styles.recipeImage} />
+            <Image source={item.images[0]} style={styles.recipeImage} />
             <Text style={styles.recipeTitle}>{item.name}</Text>
         </TouchableOpacity>
     );

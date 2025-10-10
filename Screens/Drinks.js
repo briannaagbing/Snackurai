@@ -8,7 +8,11 @@ const recipes = [
         name: 'Matcha Latte',
         time: '5 minutes',
         servings: '1',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2023/07/Iced-Matcha-Latte-0331-V-768x1152.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2023/07/Iced-Matcha-Latte-0331-V-768x1152.jpg' },
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2022/12/Matcha-Latte-4598-I-1-500x375.jpg' },
+            { uri: 'https://www.modernfarmhouseeats.com/wp-content/uploads/2022/02/starbucks-iced-matcha-latte-8.jpg' }
+        ],
         description: 'A creamy and vibrant Japanese green tea latte made with matcha powder and milk, served hot or iced for a refreshing treat.',
         ingredients: [
             '1 teaspoon matcha powder',
@@ -30,7 +34,11 @@ const recipes = [
         name: 'Yuzu Lemonade',
         time: '5 minutes',
         servings: '1',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2024/12/Yuzu-Syrup-5013-II-760x1140.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2024/12/Yuzu-Syrup-5013-II-760x1140.jpg' },
+            { uri: 'https://streetsmartnutrition.com/wp-content/uploads/2025/04/Sparkling-Yuzu-Lemonade-05.jpg' },
+            { uri: 'https://store.lacherpatisserie.com/cdn/shop/files/yuzu-lemonade.jpg?v=1730254083' }
+        ],
         description: 'A refreshing and tangy Japanese citrus drink made with yuzu juice, perfect for a hot day or as a zesty treat.',
         ingredients: [
             '2 tablespoons yuzu juice (or mix lemon + lime juice as substitute)',
@@ -50,7 +58,11 @@ const recipes = [
         name: 'Hōjicha Milk Tea',
         time: '7-8 minutes',
         servings: '1',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2023/09/Iced-Hojicha-Latte-3625-III-a-760x1140.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2023/09/Iced-Hojicha-Latte-3625-III-a-760x1140.jpg' },
+            { uri: 'https://www.japanesecooking101.com/wp-content/uploads/2019/06/DSC00499b.jpg' },
+            { uri: 'https://www.livingrichlyonabudget.com/wp-content/uploads/2023/10/Hojicha-Milk-Tea-Boba-Recipe-300x300.jpg' }
+        ],
         description: 'A warm and comforting Japanese roasted green tea latte made with hōjicha leaves and milk, offering a unique nutty flavor.',
         ingredients: [
             '1 tablespoon hōjicha tea leaves (or 1 tea bag)',
@@ -69,7 +81,11 @@ const recipes = [
         name: 'Calpis Soda',
         time: '5 minutes',
         servings: '1',
-        image: 'https://www.chopstickchronicles.com/wp-content/uploads/2016/09/calpis-12-768x768.jpg',
+        images: [
+            { uri: 'https://www.chopstickchronicles.com/wp-content/uploads/2016/09/calpis-12-768x768.jpg' },
+            { uri: 'https://www.chopstickchronicles.com/wp-content/uploads/2016/09/calpis-12.jpg' },
+            { uri: 'https://kneadinglovecom.wordpress.com/wp-content/uploads/2020/04/a1d62ae9-d5fb-4817-9a40-96a9f17715b1_1_201_a-1.jpeg?w=1200' }
+        ],
         description: 'A popular Japanese soft drink with a unique sweet and tangy flavor, made from fermented milk and often enjoyed mixed with soda water for a fizzy treat.',
         ingredients: [
             '3 tablespoons plain yogurt',
@@ -90,7 +106,11 @@ const recipes = [
         name: 'Ichigo Miruku',
         time: '5 minutes',
         servings: '1',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2024/11/Showa-style-Japanese-Strawberry-Milk-6741-II.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2024/11/Showa-style-Japanese-Strawberry-Milk-6741-II.jpg' },
+            { uri: 'https://sudachirecipes.com/wp-content/uploads/2023/05/Japanese-strawberry-milk-1.jpg' },
+            { uri: 'https://static.ffx.io/images/$zoom_0.1298%2C$multiply_0.7725%2C$ratio_1.5%2C$width_756%2C$x_0%2C$y_51/t_crop_custom/q_86%2Cf_auto/c0d46f8fc150dc28e63eec4fcfff960e86a7ed28' }
+        ],
         description: 'A nostalgic Japanese strawberry milk drink made with fresh strawberries and milk, sweetened to perfection for a delightful treat.',
         ingredients: [
             '5–6 fresh strawberries',
@@ -110,7 +130,11 @@ const recipes = [
         name: 'Royal Milk Tea',
         time: '10 minutes',
         servings: '1-2',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2020/04/Royal-Milk-Tea-4740-IV-760x1140.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2020/04/Royal-Milk-Tea-4740-IV-760x1140.jpg' },
+            { uri: 'https://www.corianderandlace.com/wp-content/uploads/2022/11/japanese-royal-milk-tea-1.jpg' },
+            { uri: 'https://iheartumami.com/wp-content/uploads/2024/11/Royal-milk-tea.jpg' }
+        ],
         description: 'A rich and creamy Japanese milk tea made with black tea and milk, sweetened to taste, perfect for a cozy afternoon drink.',
         ingredients: [
             '1 cup (240 ml) water',
@@ -132,7 +156,7 @@ const recipes = [
 const Drinks = ({ navigation }) => {
     const renderRecipe = ({ item }) => (
         <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('RecipeDetail', { recipe: item })}>
-            <Image source={{ uri: item.image }} style={styles.recipeImage} />
+            <Image source={item.images[0]} style={styles.recipeImage} />
             <Text style={styles.recipeTitle}>{item.name}</Text>
         </TouchableOpacity>
     );

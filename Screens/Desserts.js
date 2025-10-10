@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text,FlatList, Image, SafeAreaView, TouchableOpacity } from 'react-native';
+import { View, Text, FlatList, Image, SafeAreaView, TouchableOpacity } from 'react-native';
 import styles from '../Styles/RecipeStyles';
 
 const recipes = [
@@ -9,7 +9,11 @@ const recipes = [
         prepTime: '10 minutes',
         chillTime: '4 hours',
         servings: '16-20 pieces',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2019/02/Nama-Chocolate-II.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2019/02/Nama-Chocolate-II.jpg' },
+            { uri: 'https://zhangcatherine.com/wp-content/uploads/2022/05/nama-choc.jpg' },
+            { uri: 'https://roycechocolate.com/cdn/shop/products/Nama-aulait_8a709c6c-ae2f-409e-a3b3-08d9512c82a4.jpg?v=1626991360&width=2048' }
+        ],
         description: 'Rich and creamy Japanese-style chocolate truffles made with high-quality chocolate and fresh cream, dusted with cocoa powder for a decadent treat.',
         ingredients: [
             '400 g dark or milk chocolate (preferably 40–60% cocoa)',
@@ -38,7 +42,11 @@ const recipes = [
         prepTime: '20 minutes',
         chillTime: '45 minutes',
         servings: '6 slices',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2024/12/Japanese-Cheesecake-4671-2024-NEW-II-768x1152.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2024/12/Japanese-Cheesecake-4671-2024-NEW-II-768x1152.jpg' },
+            { uri: 'https://static1.squarespace.com/static/614a009b2cb9af680ff625f7/614cda1e86e58413fcb345b3/61647e0585641308e206a77b/1756743945800/Japanese+Cheesecake+-+1.jpeg?format=1500w' },
+            { uri: 'https://assets.epicurious.com/photos/628d02aef79b073d2fe4e130/4:3/w_2488,h_1866,c_limit/Japanese%20Cheesecake%E2%80%94RECIPE.jpg' }
+        ],
         description: 'Light and fluffy Japanese Cheesecake, a delightful dessert that combines the richness of cream cheese with the airy texture of a soufflé, perfect for any occasion.',
         ingredients: [
             '3 eggs (separated)',
@@ -64,7 +72,11 @@ const recipes = [
         prepTime: '10 minutes',
         chillTime: '15 minutes',
         servings: '2-3',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2020/01/Candied-Sweet-Potatoes-7869-II.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2020/01/Candied-Sweet-Potatoes-7869-II.jpg' },
+            { uri: 'https://sudachirecipes.com/wp-content/uploads/2022/10/daigaku-imo.jpg' },
+            { uri: 'https://www.okonomikitchen.com/wp-content/uploads/2021/01/daigaku-imo-recipe-1-of-1.jpg' }
+        ],
         description: 'Candied Sweet Potatoes, a popular Japanese snack featuring crispy fried sweet potato wedges coated in a glossy, sweet syrup and sprinkled with sesame seeds.',
         ingredients: [
             '1 Japanese sweet potato (cut into wedges)',
@@ -87,7 +99,11 @@ const recipes = [
         prepTime: '10 minutes',
         chillTime: '15 minutes',
         servings: '4 (2 sandwiches)',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2018/02/Purin-Dora-II.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2018/02/Purin-Dora-II.jpg' },
+            { uri: 'https://www.foodelicacy.com/wp-content/uploads/2023/04/dorayaki-red-bean-pancakes-1.jpg' },
+            { uri: 'https://www.thespruceeats.com/thmb/-xseebOwSzkn4MRb2h24jle_Se4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/japanese-dorayaki-recipe-2031077-hero-01-892a9d5eea884bc28858914ba9d80429.jpg' }
+        ],
         description: 'A beloved Japanese confection consisting of two fluffy pancakes sandwiched together with a sweet filling, traditionally red bean paste but also delicious with custard or chocolate.',
         ingredients: [
             '1 cup flour',
@@ -112,7 +128,11 @@ const recipes = [
         prepTime: '10 minutes',
         chillTime: '3 minutes',
         servings: '6-8 pieces',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2020/03/Warabi-Mochi-1599-II-768x1152.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2020/03/Warabi-Mochi-1599-II-768x1152.jpg' },
+            { uri: 'https://tastesbetterfromscratch.com/wp-content/uploads/2020/12/Mochi-Ice-Cream-8.jpg' },
+            { uri: 'https://www.wandercooks.com/wp-content/uploads/2022/10/daifuku-mochi-recipe-ft-1.jpg' }
+        ],
         description: 'Soft and chewy Japanese rice cakes made from glutinous rice flour, often filled with sweet fillings like red bean paste or fruit, and dusted with starch to prevent sticking.',
         ingredients: [
             '1 cup glutinous rice flour',
@@ -135,7 +155,11 @@ const recipes = [
         prepTime: '10 minutes',
         chillTime: '3-4 hours',
         servings: '2-3',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2021/08/Green-Tea-Ice-Cream-0120-II-760x1140.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2021/08/Green-Tea-Ice-Cream-0120-II-760x1140.jpg' },
+            { uri: 'https://www.allrecipes.com/thmb/totJUia-TjrmF6VnYGHOM5hVjqQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/241759-matcha-green-tea-ice-cream-VAT-003-4x3-01closeup-692d327cc2174abb84b440568f61e29a.jpg' },
+            { uri: 'https://www.thespruceeats.com/thmb/uXJIpnsD8coT0fLfdiO0lqsDe7I=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/green-tea-matcha-ice-cream-2031118-hero-01-14e95fdc74154590b112b62048ba8f67.jpg' }
+        ],
         description: 'Creamy and refreshing Japanese green tea ice cream made with matcha powder, perfect for a cool treat on a warm day or as a delightful dessert.',
         ingredients: [
             '1 cup heavy cream',
@@ -157,7 +181,11 @@ const recipes = [
         prepTime: '15 minutes',
         chillTime: '10 minutes',
         servings: '2-3 pancakes',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2024/11/Fluffy-Japanese-Souffle-Pancakes-9319-II-760x1140.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2024/11/Fluffy-Japanese-Souffle-Pancakes-9319-II-760x1140.jpg' },
+            { uri: 'https://www.mochimommy.com/wp-content/uploads/2023/02/DSC05749.jpg' },
+            { uri: 'https://food.fnr.sndimg.com/content/dam/images/food/fullset/2017/4/7/0/FNK_Fluffy-Japanese-Pancakes-H_s4x3.jpg.rend.hgtvcom.1280.960.suffix/1491598033896.webp' }
+        ],
         description: 'Light and airy Japanese soufflé pancakes that are thick, fluffy, and melt-in-your-mouth, perfect for a special breakfast or dessert treat.',
         ingredients: [
             '2 large eggs (separated)',
@@ -189,7 +217,7 @@ const recipes = [
 const Desserts = ({ navigation }) => {
     const renderRecipe = ({ item }) => (
         <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('RecipeDetail', { recipe: item })}>
-            <Image source={{ uri: item.image }} style={styles.recipeImage} />
+            <Image source={item.images[0]} style={styles.recipeImage} />
             <Text style={styles.recipeTitle}>{item.name}</Text>
         </TouchableOpacity>
     );

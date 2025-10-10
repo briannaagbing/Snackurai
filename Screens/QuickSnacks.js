@@ -8,7 +8,11 @@ const recipes = [
         name: '🐙 Takoyaki',
         time: '30–40 minutes',
         servings: '4',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2025/08/Takoyaki-Recipe-2966-II-1024x1536.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2025/08/Takoyaki-Recipe-2966-II-1024x1536.jpg' },
+            { uri: 'https://static01.nyt.com/images/2024/01/10/multimedia/ND-Takoyaki-wfhg/ND-Takoyaki-wfhg-mediumSquareAt3X.jpg' },
+            { uri: 'https://www.finedininglovers.com/sites/default/files/recipe_content_images/takoyaki-recipe%C2%A9iStock.jpg' }
+        ],
         description: 'Octopus Balls, a popular Japanese street food consisting of crispy on the outside and soft on the inside octopus-filled batter balls, topped with savory takoyaki sauce, creamy mayo, seaweed flakes, and bonito flakes.',
         ingredients: [
             'For the Batter:',
@@ -47,7 +51,11 @@ const recipes = [
         name: '🍙 Onigiri',
         time: '10 minutes',
         servings: '2–3',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2023/09/Onigiri-Japanese-Rice-Balls-2053-II-1024x1536.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2023/09/Onigiri-Japanese-Rice-Balls-2053-II-1024x1536.jpg' },
+            { uri: 'https://allwaysdelicious.com/wp-content/uploads/2012/12/onigiri-hero-1-500x500.jpg' },
+            { uri: 'https://brokebankvegan.com/wp-content/uploads/2023/01/Onigiri-23.jpg' }
+        ],
         description: 'Japanese Rice Balls, a simple and versatile snack made with seasoned rice and various fillings, shaped into triangles or balls, and wrapped with nori seaweed.',
         ingredients: [
             '1 cup cooked Japanese rice',
@@ -67,7 +75,11 @@ const recipes = [
         name: '🍢 Yakitori',
         time: '20–25 minutes',
         servings: '2',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2024/04/Yakitori-7804-II-1024x1536.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2024/04/Yakitori-7804-II-1024x1536.jpg' },
+            { uri: 'https://img.sndimg.com/food/image/upload/f_auto,c_thumb,q_55,w_744,ar_5:4/v1/img/recipes/74/84/4/wJzaUOYASw64dUqTpa9Z_yakitori%20SITE.jpg' },
+            { uri: 'https://thejapanesepantry.com/cdn/shop/articles/Yakitori_Tare.jpg?v=1616626587' }
+        ],
         description: 'Grilled Chicken Skewers, a popular Japanese street food featuring bite-sized pieces of chicken and green onions grilled to perfection and glazed with a savory-sweet sauce.',
         ingredients: [
             '200 g chicken thigh (cubed)',
@@ -89,7 +101,11 @@ const recipes = [
         name: '🍡 Dango',
         time: '20 minutes',
         servings: '4 skewers',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2019/09/Tsukimi-Dango-0908-II.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2019/09/Tsukimi-Dango-0908-II.jpg' },
+            { uri: 'https://www.chopstickchronicles.com/wp-content/uploads/2022/03/hanami-dango-11.jpg' },
+            { uri: 'https://int.japanesetaste.com/cdn/shop/articles/how-to-make-hanami-dango-tri-colored-dango-from-scratch-japanese-taste.jpg?v=1737982244&width=5760' }
+        ],
         description: 'Sweet Rice Dumplings, chewy and delightful Japanese dumplings made from glutinous rice flour, skewered and glazed with a sweet soy sauce-based glaze.',
         ingredients: [
             '1 cup glutinous rice flour',
@@ -111,7 +127,11 @@ const recipes = [
         name: '🥪 Tamago Sando',
         time: '5–7 minutes',
         servings: '1',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2019/03/Tamago-Sando-II.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2019/03/Tamago-Sando-II.jpg' },
+            { uri: 'https://www.andy-cooks.com/cdn/shop/articles/20240613011505-andy-20cooks-20-20tamago-20egg-20sando.jpg?v=1718518606' },
+            { uri: 'https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/tamago-sando-sq.jpg' }
+        ],
         description: 'Japanese Egg Sandwich, a fluffy and creamy sandwich made with soft white bread and a rich egg salad filling, perfect for a quick snack or light meal.',
         ingredients: [
             '2 slices milk bread (shokupan or white bread)',
@@ -131,7 +151,7 @@ const recipes = [
 const QuickSnacks = ({ navigation }) => {
     const renderRecipe = ({ item }) => (
         <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('RecipeDetail', { recipe: item })}>
-            <Image source={{ uri: item.image }} style={styles.recipeImage} />
+            <Image source={item.images[0]} style={styles.recipeImage} />
             <Text style={styles.recipeTitle}>{item.name}</Text>
         </TouchableOpacity>
     );
