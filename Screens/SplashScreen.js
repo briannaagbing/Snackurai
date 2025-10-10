@@ -23,7 +23,7 @@ const SplashScreen = ({ navigation }) => {
                     />
                 </View>
 
-                <Text style={styles.mainTitle}>THE TASTE OF JAPANESE FOOD</Text>
+                <Text style={styles.mainTitle}>Snackuraiへようこそ</Text>
                 <Text style={styles.subtitle}>
                     Feel the taste of the most popular Japanese foods from anywhere and anytime.
                 </Text>

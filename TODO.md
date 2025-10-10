@@ -1,6 +1,3 @@
-- [x] Update recipe data in Breakfast.js to use images array instead of single image
-- [x] Update RecipeDetail.js to display multiple images with horizontal ScrollView and paging
-- [x] Add image indicators (dots) below the images
-- [x] Update RecipeDetailStyles.js for image container styles
-- [x] Update other category screens (RiceBowl.js, Ramen.js, etc.) to use images array
-- [x] Test sliding functionality on emulator/device
+- [x] Update HomepageStyles.js to add search bar styles
+- [x] Update Homepage.js to add search functionality: imports, data, state, search bar, conditional FlatList
+- [ ] Test search and navigation
