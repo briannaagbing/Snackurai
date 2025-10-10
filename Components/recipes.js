@@ -1,5 +1,5 @@
 const recipes = {
-  // BREAKFAST RECIPES FOR BREAKFAST.JS
+  // BREAKFAST RECIPES 
   breakfast: [
     {
       id: '1',
@@ -131,6 +131,8 @@ const recipes = {
       ],
     },
   ],
+
+  // RICE BOWL RECIPES
   riceBowl: [
     {
       id: '1',
@@ -287,6 +289,8 @@ const recipes = {
       ],
     },
   ],
+
+  // RAMEN RECIPES
   ramen: [
     {
       id: '1',
@@ -459,6 +463,8 @@ const recipes = {
       ],
     },
   ],
+
+  // QUICK SNACKS RECIPES
   quickSnacks: [
     {
       id: '1',
@@ -604,31 +610,509 @@ const recipes = {
       ],
     },
   ],
+
+  // SIDE DISHES RECIPE
   sideDishes: [
-    {
-      id: '1',
-      name: 'Tamagoyaki',
-      time: '10–12 minutes',
-      servings: '2',
-      images: [
-        { uri: 'https://www.justonecookbook.com/wp-content/uploads/2012/03/Tamagoyaki-IV.jpg' },
-        { uri: 'https://static01.nyt.com/images/2019/07/16/dining/kwr-tamagoyaki/kwr-tamagoyaki-threeByTwoLargeAt2X.jpg' },
-        { uri: 'https://www.simplyrecipes.com/thmb/Ev1mo-qks2PaXRiDVLx9mXYn62I=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Simply-Recipes-Tamagoyaki-LEAD-10-ca5d4495f3184f73969f8f66cf84dc6d.jpg' }
-      ],
-      description: 'Japanese Rolled Omelette, a slightly sweet and savory layered omelette made by rolling together several thin layers of cooked egg, perfect for breakfast or as a side dish.',
-      ingredients: [
-        '2 eggs',
-        '1 teaspoon soy sauce',
-        '1 teaspoon sugar',
-        '1 teaspoon mirin',
-      ],
-      steps: [
-        'Beat all ingredients together in a bowl.',
-        'Pour a thin layer of the mixture into a small pan and cook lightly.',
-        'When the egg begins to set, roll it up from one side.',
-      ],
-    },
+  {
+    id: '1',
+    name: 'Tamagoyaki',
+    time: '10–12 minutes',
+    servings: '2',
+    images: [
+      { uri: 'https://www.justonecookbook.com/wp-content/uploads/2012/03/Tamagoyaki-IV.jpg' },
+      { uri: 'https://static01.nyt.com/images/2019/07/16/dining/kwr-tamagoyaki/kwr-tamagoyaki-threeByTwoLargeAt2X.jpg' },
+      { uri: 'https://www.simplyrecipes.com/thmb/Ev1mo-qks2PaXRiDVLx9mXYn62I=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Simply-Recipes-Tamagoyaki-LEAD-10-ca5d4495f3184f73969f8f66cf84dc6d.jpg' }
+    ],
+    description: 'Japanese Rolled Omelette, a slightly sweet and savory layered omelette made by rolling together several thin layers of cooked egg, perfect for breakfast or as a side dish.',
+    ingredients: [
+      '2 eggs',
+      '1 teaspoon soy sauce',
+      '1 teaspoon sugar',
+      '1 teaspoon mirin',
+    ],
+    steps: [
+      'Beat all ingredients together in a bowl.',
+      'Pour a thin layer of the mixture into a small pan and cook lightly.',
+      'When the egg begins to set, roll it up from one side.',
+    ],
+  },
+  {
+    id: '2',
+    name: 'Japanese Roasted Kabocha Squash',
+    time: '35–40 minutes',
+    servings: '3-4',
+    images: [
+      { uri: 'https://www.justonecookbook.com/wp-content/uploads/2022/11/Roasted-Kabocha-1111-II-800x1200.jpg' },
+      { uri: 'https://cdn.loveandlemons.com/wp-content/uploads/2021/10/kabocha-squash-recipe.jpg' },
+      { uri: 'https://www.foodandwine.com/thmb/lW20OTOy-kiB6nEBvmtp9OfSyGU=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/roasted-kabocha-with-maple-syrup-and-ginger-XL-RECIPE1116_0-5fba406021f045949f4a848f4b0fb498.jpg' }
+    ],
+    description: 'A simple and delicious side dish featuring kabocha squash, roasted to bring out its natural sweetness and enhanced with a savory glaze of soy sauce and mirin.',
+    ingredients: [
+      '½ medium kabocha squash (about 600 g / 1.3 lb)',
+      '2 tablespoons olive oil or sesame oil',
+      '1 tablespoon soy sauce',
+      '1 tablespoon mirin',
+      '1 teaspoon sugar or honey',
+      '¼ teaspoon salt',
+      '1 teaspoon black sesame seeds (for garnish)',
+    ],
+    steps: [
+      'Wash the kabocha, slice in half, and remove seeds',
+      'Cut into ½-inch thick wedges (you can leave the skin on).',
+      'In a bowl, mix oil, soy sauce, mirin, sugar (or honey), and salt.',
+      'Toss kabocha slices in the mixture to coat evenly.',
+      'Preheat oven to 200°C (400°F) and line a baking tray with parchment paper.',
+      'Arrange slices in a single layer and roast for 25–30 minutes, flipping halfway through.',
+      'Once tender and caramelized, transfer to a plate and sprinkle with black sesame seeds.',
+      'Serve warm or at room temperature.',
+    ],
+  },
+  {
+    id: '3',
+    name: 'Sunomono',
+    time: '10 minutes',
+    servings: '2',
+    images: [
+      { uri: 'https://www.justonecookbook.com/wp-content/uploads/2023/07/Japanese-Cucumber-Salad-Sunomono-0734-II-800x1200.jpg' },
+      { uri: 'https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/sunomono-thumbnail.jpg' },
+      { uri: 'https://www.foodandwine.com/thmb/ftb36LTJR8xP8HFYSv5IlV4gBE0=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/sunomono-FT-RECIPE0325-c1125f6b7d054c0b8131164e83fe7cf0.jpg' }
+    ],
+    description: 'Japanese Cucumber Salad, a light and refreshing side dish made with thinly sliced cucumbers dressed in a tangy mixture of rice vinegar, sugar, and soy sauce, perfect for cleansing the palate.',
+    ingredients: [
+      '1 cucumber (thinly sliced)',
+      '1 tablespoon rice vinegar',
+      '½ teaspoon soy sauce',
+      '¼ teaspoon salt',
+      'Toasted sesame seeds (optional)',
+    ],
+    steps: [
+      'Sprinkle cucumber slices with salt and let sit for 5 minutes.',
+      'Squeeze out excess water gently.',
+      'In a small bowl, mix rice vinegar, sugar, and soy sauce.',
+      'Toss cucumbers in the dressing.',
+      'Garnish with sesame seeds and chill before serving.',
+    ],
+  },
+  {
+    id: '4',
+    name: 'Nasu Dengaku',
+    time: '15–20 minutes',
+    servings: '2',
+    images: [
+      { uri: 'https://www.justonecookbook.com/wp-content/uploads/2025/02/Miso-Glazed-Eggplant-3360-II-800x1200.jpg' },
+      { uri: 'https://www.chopstickchronicles.com/wp-content/uploads/2016/04/Nasu-Dengaku-update-31.jpg' },
+      { uri: 'https://asianinspirations.com.au/wp-content/uploads/2020/12/R00277-Nasu-Dengaku-Miso.jpg' }
+    ],
+    description: 'Miso-Glazed Eggplant, a savory and slightly sweet Japanese side dish featuring tender eggplant halves topped with a rich miso glaze, perfect for complementing any meal.',
+    ingredients: [
+      '1 eggplant (halved lengthwise)',
+      '1 tablespoon miso paste',
+      '1 tablespoon mirin',
+      '½ tablespoon sugar',
+      '½ tablespoon soy sauce',
+      'Oil for cooking',
+    ],
+    steps: [
+      'Score the inside of each eggplant half in a crisscross pattern.',
+      'Brush with oil and pan-fry (or grill) until soft and golden.',
+      'In a small pan, combine miso, mirin, sugar, and soy sauce to make the glaze.',
+      'Spread the glaze on top of the cooked eggplant.',
+      'Cook for another 1–2 minutes until the glaze slightly caramelizes.',
+      'Serve warm.',
+    ],
+  },
+  {
+    id: '5',
+    name: 'Horenso No Goma-ae',
+    time: '8 minutes',
+    servings: '2',
+    images: [
+      { uri: 'https://www.justonecookbook.com/wp-content/uploads/2023/03/Goma-Dare-Sesame-Sauce-7016-II-800x1200.jpg' },
+      { uri: 'https://www.storyofakitchen.com/images/2017/05/spinach-gomaae.jpg' },
+      { uri: 'https://thesidesmith.com/wp-content/uploads/2024/11/Japanese-Sesame-Spinach-Salad-Recipe.jpg' }
+    ],
+    description: 'Spinach with Sesame Dressing, a simple and nutritious Japanese side dish featuring blanched spinach tossed in a flavorful sesame dressing made from ground sesame seeds, soy sauce, and sugar.',
+    ingredients: [
+      '1 bunch spinach',
+      '2 tablespoons sesame seeds',
+      '1 tablespoon soy sauce',
+      '1 teaspoon sugar',
+    ],
+    steps: [
+      'Boil spinach for 30 seconds, then rinse under cold water.',
+      'Squeeze out excess water and cut into bite-sized pieces.',
+      'Grind sesame seeds in a bowl or mortar and pestle.',
+      'Mix in soy sauce and sugar to form the dressing.',
+      'Toss spinach in the sesame dressing and serve.',
+    ],
+  },
+],
+
+// DESSERTS RECIPE
+desserts: [
+  {
+    id: '1',
+    name: 'Nama Chocolate',
+    prepTime: '10 minutes',
+    chillTime: '4 hours',
+    servings: '16-20 pieces',
+    images: [
+      { uri: 'https://www.justonecookbook.com/wp-content/uploads/2019/02/Nama-Chocolate-II.jpg' },
+      { uri: 'https://zhangcatherine.com/wp-content/uploads/2022/05/nama-choc.jpg' },
+      { uri: 'https://roycechocolate.com/cdn/shop/products/Nama-aulait_8a709c6c-ae2f-409e-a3b3-08d9512c82a4.jpg?v=1626991360&width=2048' }
+    ],
+    description: 'Rich and creamy Japanese-style chocolate truffles made with high-quality chocolate and fresh cream, dusted with cocoa powder for a decadent treat.',
+    ingredients: [
+      '400 g dark or milk chocolate (preferably 40–60% cocoa)',
+      '200 ml heavy cream (minimum 35% fat)',
+      '20 g unsalted butter (optional)',
+      'Unsweetened cocoa powder (for dusting)',
+      'Pinch of salt (optional)',
+      '(Optional: 1 tbsp liqueur such as rum, brandy, or Grand Marnier)',
+    ],
+    steps: [
+      'Line a small square pan with parchment paper.',
+      'Finely chop the chocolate and place it in a heatproof bowl.',
+      'Heat heavy cream in a saucepan until it begins to simmer (do not boil).',
+      'Pour the hot cream over the chopped chocolate and let sit for 1–2 minutes.',
+      'Stir gently until smooth and glossy.',
+      'Add butter and optional liqueur; stir until fully blended.',
+      'Pour the mixture into the lined pan and smooth the surface.',
+      'Refrigerate for at least 4 hours, or until firm.',
+      'Lift the chocolate from the pan and cut into small squares.',
+      'Dust with cocoa powder before serving.',
+    ],
+  },
+  {
+    id: '2',
+    name: 'Japanese Cheesecake',
+    prepTime: '20 minutes',
+    chillTime: '45 minutes',
+    servings: '6 slices',
+    images: [
+      { uri: 'https://www.justonecookbook.com/wp-content/uploads/2024/12/Japanese-Cheesecake-4671-2024-NEW-II-768x1152.jpg' },
+      { uri: 'https://static1.squarespace.com/static/614a009b2cb9af680ff625f7/614cda1e86e58413fcb345b3/61647e0585641308e206a77b/1756743945800/Japanese+Cheesecake+-+1.jpeg?format=1500w' },
+      { uri: 'https://assets.epicurious.com/photos/628d02aef79b073d2fe4e130/4:3/w_2488,h_1866,c_limit/Japanese%20Cheesecake%E2%80%94RECIPE.jpg' }
+    ],
+    description: 'Light and fluffy Japanese Cheesecake, a delightful dessert that combines the richness of cream cheese with the airy texture of a soufflé, perfect for any occasion.',
+    ingredients: [
+      '3 eggs (separated)',
+      '120 g cream cheese',
+      '2 tbsp butter',
+      '1/4 cup milk',
+      '1/4 cup sugar',
+      '2 tbsp flour',
+      '1 tbsp cornstarch',
+    ],
+    steps: [
+      'Melt cream cheese, butter, and milk together until smooth.',
+      'Mix in flour and cornstarch.',
+      'Beat egg whites with sugar until soft peaks form.',
+      'Fold egg whites into the batter gently.',
+      'Bake at 160°C (320°F) for 40–50 minutes in a water bath.',
+      'Let cool before serving — light, jiggly, and fluffy!',
+    ],
+  },
+  {
+    id: '3',
+    name: 'Daigaku Imo',
+    prepTime: '10 minutes',
+    chillTime: '15 minutes',
+    servings: '2-3',
+    images: [
+      { uri: 'https://www.justonecookbook.com/wp-content/uploads/2020/01/Candied-Sweet-Potatoes-7869-II.jpg' },
+      { uri: 'https://sudachirecipes.com/wp-content/uploads/2022/10/daigaku-imo.jpg' },
+      { uri: 'https://www.okonomikitchen.com/wp-content/uploads/2021/01/daigaku-imo-recipe-1-of-1.jpg' }
+    ],
+    description: 'Candied Sweet Potatoes, a popular Japanese snack featuring crispy fried sweet potato wedges coated in a glossy, sweet syrup and sprinkled with sesame seeds.',
+    ingredients: [
+      '1 Japanese sweet potato (cut into wedges)',
+      '2 tbsp sugar',
+      '1 tbsp soy sauce',
+      '1 tbsp honey or corn syrup',
+      'Oil for frying',
+      'Sesame seeds (for garnish)',
+    ],
+    steps: [
+      'Fry sweet potato wedges until golden brown.',
+      'In another pan, heat sugar, soy sauce, and honey until it thickens.',
+      'Toss fried potatoes in the syrup to coat evenly.',
+      'Sprinkle sesame seeds and serve warm.',
+    ],
+  },
+  {
+    id: '4',
+    name: 'Dorayaki',
+    prepTime: '10 minutes',
+    chillTime: '15 minutes',
+    servings: '4 (2 sandwiches)',
+    images: [
+      { uri: 'https://www.justonecookbook.com/wp-content/uploads/2018/02/Purin-Dora-II.jpg' },
+      { uri: 'https://www.foodelicacy.com/wp-content/uploads/2023/04/dorayaki-red-bean-pancakes-1.jpg' },
+      { uri: 'https://www.thespruceeats.com/thmb/-xseebOwSzkn4MRb2h24jle_Se4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/japanese-dorayaki-recipe-2031077-hero-01-892a9d5eea884bc28858914ba9d80429.jpg' }
+    ],
+    description: 'A beloved Japanese confection consisting of two fluffy pancakes sandwiched together with a sweet filling, traditionally red bean paste but also delicious with custard or chocolate.',
+    ingredients: [
+      '1 cup flour',
+      '2 eggs',
+      '1/2 cup sugar',
+      '1 tbsp honey',
+      '1/2 tsp baking powder',
+      '1/4 cup water',
+      '1/2 cup red bean paste (anko)',
+    ],
+    steps: [
+      'Mix eggs, sugar, honey, and water.',
+      'Add flour and baking powder; whisk until smooth.',
+      'Cook small pancake rounds on a lightly oiled pan.',
+      'When bubbles appear, flip and cook until golden.',
+      'Sandwich red bean paste between two pancakes.',
+    ],
+  },
+  {
+    id: '5',
+    name: 'Mochi',
+    prepTime: '10 minutes',
+    chillTime: '3 minutes',
+    servings: '6-8 pieces',
+    images: [
+      { uri: 'https://www.justonecookbook.com/wp-content/uploads/2020/03/Warabi-Mochi-1599-II-768x1152.jpg' },
+      { uri: 'https://tastesbetterfromscratch.com/wp-content/uploads/2020/12/Mochi-Ice-Cream-8.jpg' },
+      { uri: 'https://www.wandercooks.com/wp-content/uploads/2022/10/daifuku-mochi-recipe-ft-1.jpg' }
+    ],
+    description: 'Soft and chewy Japanese rice cakes made from glutinous rice flour, often filled with sweet fillings like red bean paste or fruit, and dusted with starch to prevent sticking.',
+    ingredients: [
+      '1 cup glutinous rice flour',
+      '3/4 cup water',
+      '1/4 cup sugar',
+      'Cornstarch or potato starch (for dusting)',
+      'Optional filling: red bean paste, strawberry, or ice cream',
+    ],
+    steps: [
+      'In a bowl, mix rice flour, sugar, and water until smooth.',
+      'Microwave for 2 minutes, stir, then microwave again for 1 more minute.',
+      'Dust your surface with starch and knead mochi until less sticky.',
+      'Cut into pieces and fill with red bean paste or fruit if desired.',
+      'Dust again and serve!',
+    ],
+  },
+ {
+  id: '6',
+  name: 'Matcha Ice Cream',
+  prepTime: '10 minutes',
+  chillTime: '3-4 hours',
+  servings: '2-3',
+  images: [
+    { uri: 'https://www.justonecookbook.com/wp-content/uploads/2021/08/Green-Tea-Ice-Cream-0120-II-760x1140.jpg' },
+    { uri: 'https://www.allrecipes.com/thmb/totJUia-TjrmF6VnYGHOM5hVjqQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/241759-matcha-green-tea-ice-cream-VAT-003-4x3-01closeup-692d327cc2174abb84b440568f61e29a.jpg' },
+    { uri: 'https://www.thespruceeats.com/thmb/uXJIpnsD8coT0fLfdiO0lqsDe7I=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/green-tea-matcha-ice-cream-2031118-hero-01-14e95fdc74154590b112b62048ba8f67.jpg' }
   ],
+  description: 'Creamy and refreshing Japanese green tea ice cream made with matcha powder, perfect for a cool treat on a warm day or as a delightful dessert.',
+  ingredients: [
+    '1 cup heavy cream',
+    '1/2 cup milk',
+    '1/3 cup sugar',
+    '2 tsp matcha powder',
+  ],
+  steps: [
+    'Whisk matcha and sugar together to remove lumps.',
+    'Add milk and mix until smooth, then add cream.',
+    'Pour mixture into an ice cream maker or freeze in a container.',
+    'Stir every 30 minutes if freezing manually, until creamy.',
+    'Serve chilled with red beans or mochi balls.',
+  ],
+},
+{
+  id: '7',
+  name: 'Fluffy Japanese Soufflé Pancakes',
+  prepTime: '15 minutes',
+  chillTime: '10 minutes',
+  servings: '2-3 pancakes',
+  images: [
+    { uri: 'https://www.justonecookbook.com/wp-content/uploads/2024/11/Fluffy-Japanese-Souffle-Pancakes-9319-II-760x1140.jpg' },
+    { uri: 'https://www.mochimommy.com/wp-content/uploads/2023/02/DSC05749.jpg' },
+    { uri: 'https://food.fnr.sndimg.com/content/dam/images/food/fullset/2017/4/7/0/FNK_Fluffy-Japanese-Pancakes-H_s4x3.jpg.rend.hgtvcom.1280.960.suffix/1491598033896.webp' }
+  ],
+  description: 'Light and airy Japanese soufflé pancakes that are thick, fluffy, and melt-in-your-mouth, perfect for a special breakfast or dessert treat.',
+  ingredients: [
+    '2 large eggs (separated)',
+    '2 tbsp milk',
+    '1/2 tsp vanilla extract',
+    '1/4 cup (30 g) cake flour',
+    '1/2 tsp baking powder',
+    '2 tbsp sugar',
+    '1/2 tsp lemon juice (optional)',
+    'Oil or butter (for cooking)',
+    'Powdered sugar, whipped cream, maple syrup, or fruits (for serving)',
+  ],
+  steps: [
+    'Separate the egg yolks and whites into two bowls.',
+    'In the yolk bowl, whisk milk and vanilla until smooth.',
+    'Sift in flour and baking powder; whisk until lump-free.',
+    'Beat egg whites with lemon juice until foamy.',
+    'Gradually add sugar and beat until stiff peaks form.',
+    'Fold meringue into the yolk mixture gently.',
+    'Heat a non-stick pan on low heat and lightly grease.',
+    'Scoop batter to form tall pancakes (use a ring mold if desired).',
+    'Add a spoonful of water to the pan and cover with a lid.',
+    'Cook 4–5 minutes per side until puffed and golden.',
+    'Serve immediately with toppings of your choice.',
+  ],
+},
+
+// DRINKS RECIPE
+const drinks = [
+  {
+    id: '1',
+    name: 'Matcha Latte',
+    time: '5 minutes',
+    servings: '1',
+    images: [
+      { uri: 'https://www.justonecookbook.com/wp-content/uploads/2023/07/Iced-Matcha-Latte-0331-V-768x1152.jpg' },
+      { uri: 'https://www.justonecookbook.com/wp-content/uploads/2022/12/Matcha-Latte-4598-I-1-500x375.jpg' },
+      { uri: 'https://www.modernfarmhouseeats.com/wp-content/uploads/2022/02/starbucks-iced-matcha-latte-8.jpg' }
+    ],
+    description: 'A creamy and vibrant Japanese green tea latte made with matcha powder and milk, served hot or iced for a refreshing treat.',
+    ingredients: [
+      '1 teaspoon matcha powder',
+      '2 tablespoons hot water',
+      '1 cup milk (any type)',
+      '1–2 teaspoons sugar or honey (optional)',
+      'Ice (for iced version)',
+    ],
+    steps: [
+      'Whisk matcha powder with hot water until smooth and frothy.',
+      'Heat or froth milk, then pour over the matcha.',
+      'Add sweetener to taste.',
+      'For iced: pour matcha over ice and cold milk.',
+      'Stir and enjoy the beautiful green layers!',
+    ],
+  },
+  {
+    id: '2',
+    name: 'Yuzu Lemonade',
+    time: '5 minutes',
+    servings: '1',
+    images: [
+      { uri: 'https://www.justonecookbook.com/wp-content/uploads/2024/12/Yuzu-Syrup-5013-II-760x1140.jpg' },
+      { uri: 'https://streetsmartnutrition.com/wp-content/uploads/2025/04/Sparkling-Yuzu-Lemonade-05.jpg' },
+      { uri: 'https://store.lacherpatisserie.com/cdn/shop/files/yuzu-lemonade.jpg?v=1730254083' }
+    ],
+    description: 'A refreshing and tangy Japanese citrus drink made with yuzu juice, perfect for a hot day or as a zesty treat.',
+    ingredients: [
+      '2 tablespoons yuzu juice (or mix lemon + lime juice as substitute)',
+      '1 tablespoon honey or sugar syrup',
+      '1 cup cold water or soda water',
+      'Ice cubes',
+      'Lemon slices (optional)',
+    ],
+    steps: [
+      'In a glass, mix yuzu juice and honey until dissolved.',
+      'Add ice and pour in cold water or soda water.',
+      'Stir gently and garnish with lemon slices.',
+    ],
+  },
+  {
+    id: '3',
+    name: 'Hōjicha Milk Tea',
+    time: '7-8 minutes',
+    servings: '1',
+    images: [
+      { uri: 'https://www.justonecookbook.com/wp-content/uploads/2023/09/Iced-Hojicha-Latte-3625-III-a-760x1140.jpg' },
+      { uri: 'https://www.japanesecooking101.com/wp-content/uploads/2019/06/DSC00499b.jpg' },
+      { uri: 'https://www.livingrichlyonabudget.com/wp-content/uploads/2023/10/Hojicha-Milk-Tea-Boba-Recipe-300x300.jpg' }
+    ],
+    description: 'A warm and comforting Japanese roasted green tea latte made with hōjicha leaves and milk, offering a unique nutty flavor.',
+    ingredients: [
+      '1 tablespoon hōjicha tea leaves (or 1 tea bag)',
+      '1 cup milk',
+      '1–2 teaspoons sugar or honey',
+    ],
+    steps: [
+      'Brew hōjicha in hot milk for about 5 minutes.',
+      'Strain the tea leaves.',
+      'Add sweetener and stir.',
+      'Serve warm — or pour over ice for an iced version.',
+    ],
+  },
+  {
+    id: '4',
+    name: 'Calpis Soda',
+    time: '5 minutes',
+    servings: '1',
+    images: [
+      { uri: 'https://www.chopstickchronicles.com/wp-content/uploads/2016/09/calpis-12-768x768.jpg' },
+      { uri: 'https://www.chopstickchronicles.com/wp-content/uploads/2016/09/calpis-12.jpg' },
+      { uri: 'https://kneadinglovecom.wordpress.com/wp-content/uploads/2020/04/a1d62ae9-d5fb-4817-9a40-96a9f17715b1_1_201_a-1.jpeg?w=1200' }
+    ],
+    description: 'A popular Japanese soft drink with a unique sweet and tangy flavor, made from fermented milk and often enjoyed mixed with soda water for a fizzy treat.',
+    ingredients: [
+      '3 tablespoons plain yogurt',
+      '1 tablespoon lemon juice',
+      '1 tablespoon sugar or honey',
+      '½ cup cold water',
+      '½ cup soda water',
+    ],
+    steps: [
+      'In a glass, mix yogurt, lemon juice, and sugar until smooth.',
+      'Add cold water and stir well.',
+      'Top with soda water and ice.',
+      'Stir lightly and enjoy the fizzy tang!',
+    ],
+  },
+  {
+    id: '5',
+    name: 'Ichigo Miruku',
+    time: '5 minutes',
+    servings: '1',
+    images: [
+      { uri: 'https://www.justonecookbook.com/wp-content/uploads/2024/11/Showa-style-Japanese-Strawberry-Milk-6741-II.jpg' },
+      { uri: 'https://sudachirecipes.com/wp-content/uploads/2023/05/Japanese-strawberry-milk-1.jpg' },
+      { uri: 'https://static.ffx.io/images/$zoom_0.1298%2C$multiply_0.7725%2C$ratio_1.5%2C$width_756%2C$x_0%2C$y_51/t_crop_custom/q_86%2Cf_auto/c0d46f8fc150dc28e63eec4fcfff960e86a7ed28' }
+    ],
+    description: 'A nostalgic Japanese strawberry milk drink made with fresh strawberries and milk, sweetened to perfection for a delightful treat.',
+    ingredients: [
+      '5–6 fresh strawberries',
+      '1 tablespoon sugar',
+      '1 cup cold milk',
+      'Ice cubes',
+    ],
+    steps: [
+      'Mash strawberries and sugar together until syrupy.',
+      'Pour milk over the mixture and stir well.',
+      'Add ice and mix again.',
+      'Optionally blend for a smoother drink.',
+    ],
+  },
+  {
+    id: '6',
+    name: 'Royal Milk Tea',
+    time: '10 minutes',
+    servings: '1-2',
+    images: [
+      { uri: 'https://www.justonecookbook.com/wp-content/uploads/2020/04/Royal-Milk-Tea-4740-IV-760x1140.jpg' },
+      { uri: 'https://www.corianderandlace.com/wp-content/uploads/2022/11/japanese-royal-milk-tea-1.jpg' },
+      { uri: 'https://iheartumami.com/wp-content/uploads/2024/11/Royal-milk-tea.jpg' }
+    ],
+    description: 'A rich and creamy Japanese milk tea made with black tea and milk, sweetened to taste, perfect for a cozy afternoon drink.',
+    ingredients: [
+      '1 cup (240 ml) water',
+      '1 cup (240 ml) whole milk (or any milk of choice)',
+      '2 tablespoons loose-leaf black tea (or 2–3 black tea bags)',
+      '1–2 teaspoons sugar (adjust to taste)',
+    ],
+    steps: [
+      'In a small saucepan, bring water to a gentle boil.',
+      'Add black tea leaves (or bags) and simmer for 1–2 minutes over low heat.',
+      'Pour in milk and simmer for another 2–3 minutes, stirring occasionally (do not boil too strongly).',
+      'Turn off the heat and let steep for 1 minute.',
+      'Strain the tea (or remove bags) and stir in sugar while hot.',
+      'Serve warm — or chill and pour over ice for Iced Royal Milk Tea.',
+    ],
+  },
+];
+
+
   };
 
 export default recipes;

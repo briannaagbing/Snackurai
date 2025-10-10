@@ -23,7 +23,7 @@ const Ricebowl = ({ navigation }) => {
             </View>
 
             <FlatList
-                data={recipes.riceBowls}
+                data={recipes.riceBowl}
                 renderItem={renderRecipe}
                 keyExtractor={(item) => item.id}
                 showsVerticalScrollIndicator={false}
