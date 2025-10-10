@@ -190,7 +190,7 @@ const Desserts = ({ navigation }) => {
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.headerContainer}>
-                <Text style={styles.headerEmoji}>🍳</Text>
+                <Text style={styles.headerEmoji}>🍰</Text>
                 <Text style={styles.headerTitle}>Desserts Recipes</Text>
                 <Text style={styles.headerSubtitle}>Satisfy Your Cravings, The Japanese Way</Text>
             </View>

@@ -11,6 +11,7 @@ import Ramen from './Screens/Ramen';
 import QuickSnacks from './Screens/QuickSnacks';
 import SideDishes from './Screens/SideDishes';
 import Desserts from './Screens/Desserts';
+import Drinks from './Screens/Drinks';
 import RecipeDetail from './Screens/RecipeDetail';
 
 
@@ -29,6 +30,7 @@ export default function App() {
         <Stack.Screen name="QuickSnacks" component={QuickSnacks} options={{ title: 'Snackurai 🥢' }}/>
         <Stack.Screen name="SideDishes" component={SideDishes} options={{ title: 'Snackurai 🥢' }}/>
         <Stack.Screen name="Desserts" component={Desserts} options={{ title: 'Snackurai 🥢' }}/>
+        <Stack.Screen name="Drinks" component={Drinks} options={{ title: 'Snackurai 🥢' }}/>
         <Stack.Screen name="RecipeDetail" component={RecipeDetail} options={{ headerShown: false }}/>
       </Stack.Navigator>
     </NavigationContainer>

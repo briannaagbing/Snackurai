@@ -9,7 +9,7 @@ const categories = [
     { id: '4', name: '🍘 Quick Snacks Recipes', screen: 'QuickSnacks' },
     { id: '5', name: '🍤 Side Dishes Recipes', screen: 'SideDishes'},
     { id: '6', name: '🍰 Dessert Recipes', screen: 'Desserts' },
-    { id: '7', name: '🍵 Drinks Recipes' },
+    { id: '7', name: '🍵 Drinks Recipes', screen: 'Drinks' },
 ];
 
 const Categories = ({ navigation }) => {
