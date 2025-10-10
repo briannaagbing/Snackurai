@@ -5,15 +5,20 @@ import {
     FlatList,
     Image,
     TouchableOpacity,
-    Alert
+    Alert,
+    Modal,
+    TextInput
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Navbar from '../Components/Navbar';
-import styles from '../Styles/RecipeStyles';
+import { FavoriteStyles } from '../Styles/FavoriteStyles';
 
 const Favorites = ({ navigation }) => {
     const [favorites, setFavorites] = useState([]);
+    const [selectedRecipe, setSelectedRecipe] = useState(null);
+    const [noteText, setNoteText] = useState('');
+    const [modalVisible, setModalVisible] = useState(false);
 
     useEffect(() => {
         loadFavorites();
@@ -23,7 +28,12 @@ const Favorites = ({ navigation }) => {
         try {
             const storedFavorites = await AsyncStorage.getItem('favorites');
             if (storedFavorites) {
-                setFavorites(JSON.parse(storedFavorites));
+                const parsed = JSON.parse(storedFavorites);
+                const withNotes = parsed.map(item => ({
+                    ...item,
+                    note: item.note || '',
+                }));
+                setFavorites(withNotes);
             }
         } catch (error) {
             console.error('Error loading favorites:', error);
@@ -41,29 +51,85 @@ const Favorites = ({ navigation }) => {
         }
     };
 
+    const saveNote = async () => {
+        const updatedFavorites = favorites.map(fav => {
+            if (fav.uniqueId === selectedRecipe.uniqueId) {
+                return { ...fav, note: noteText };
+            }
+            return fav;
+        });
+        setFavorites(updatedFavorites);
+        await AsyncStorage.setItem('favorites', JSON.stringify(updatedFavorites));
+        setModalVisible(false);
+    };
+
+    const removeNote = async () => {
+        const updatedFavorites = favorites.map(fav => {
+            if (fav.uniqueId === selectedRecipe.uniqueId) {
+                return { ...fav, note: '' };
+            }
+            return fav;
+        });
+        setFavorites(updatedFavorites);
+        await AsyncStorage.setItem('favorites', JSON.stringify(updatedFavorites));
+        setModalVisible(false);
+    };
+
     const renderRecipe = ({ item }) => (
-        <View style={styles.card}>
-            <TouchableOpacity onPress={() => navigation.navigate('RecipeDetail', { recipe: item, category: item.uniqueId.split('-')[0] })}>
-                <Image source={item.images[0]} style={styles.recipeImage} />
-                <Text style={styles.recipeTitle}>{item.name}</Text>
+        <View style={FavoriteStyles.card}>
+            <TouchableOpacity
+                onPress={() => navigation.navigate('RecipeDetail', {
+                    recipe: item,
+                    category: item.uniqueId.split('-')[0]
+                })}
+            >
+                <Image source={item.images[0]} style={FavoriteStyles.recipeImage} />
+                <Text style={FavoriteStyles.recipeTitle}>{item.name}</Text>
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => removeFavorite(item.uniqueId)} style={{ marginTop: 10, backgroundColor: '#ff6b6b', padding: 5, borderRadius: 5 }}>
-                <Text style={{ color: 'white', textAlign: 'center' }}>Remove</Text>
+
+            {item.note ? (
+                <Text style={{ marginTop: 5, fontStyle: 'italic', color: '#555' }}>
+                    Note: {item.note}
+                </Text>
+            ) : null}
+
+            <TouchableOpacity
+                onPress={() => {
+                    setSelectedRecipe(item);
+                    setNoteText(item.note || '');
+                    setModalVisible(true);
+                }}
+                style={FavoriteStyles.noteButton}
+            >
+                <Text style={FavoriteStyles.noteButtonText}>
+                    {item.note ? 'Edit Note ✏️' : 'Add Note 📝'}
+                </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+                onPress={() => removeFavorite(item.uniqueId)}
+                style={FavoriteStyles.removeButton}
+            >
+                <Text style={FavoriteStyles.removeButtonText}>
+                    Remove ❌
+                </Text>
             </TouchableOpacity>
         </View>
     );
 
     return (
-        <SafeAreaView style={styles.container}>
-            <View style={styles.headerContainer}>
-                <Text style={styles.headerEmoji}>❤️</Text>
-                <Text style={styles.headerTitle}>Favorites</Text>
-                <Text style={styles.headerSubtitle}>Your Saved Recipes</Text>
+        <SafeAreaView style={FavoriteStyles.container}>
+            <View style={FavoriteStyles.headerContainer}>
+                <Text style={FavoriteStyles.headerEmoji}>❤️</Text>
+                <Text style={FavoriteStyles.headerTitle}>Favorites</Text>
+                <Text style={FavoriteStyles.headerSubtitle}>Your Saved Recipes</Text>
             </View>
 
             {favorites.length === 0 ? (
                 <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                    <Text style={{ fontSize: 18, color: '#666' }}>No favorites yet. Add some from recipe details!</Text>
+                    <Text style={{ fontSize: 18, color: '#666' }}>
+                        No favorites yet. Add some from recipe details!
+                    </Text>
                 </View>
             ) : (
                 <FlatList
@@ -76,6 +142,39 @@ const Favorites = ({ navigation }) => {
             )}
 
             <Navbar navigation={navigation} />
+
+            <Modal visible={modalVisible} animationType="slide" transparent>
+                <View style={FavoriteStyles.modalBackdrop}>
+                    <View style={FavoriteStyles.modalContainer}>
+                        <Text style={FavoriteStyles.modalTitle}>
+                            Add a Note 📝
+                        </Text>
+
+                        <TextInput
+                            value={noteText}
+                            onChangeText={setNoteText}
+                            placeholder="Enter your thoughts here..."
+                            multiline
+                            placeholderTextColor="#A88F8F"
+                            style={FavoriteStyles.modalInput}
+                        />
+
+                        <TouchableOpacity onPress={saveNote} style={FavoriteStyles.modalSave}>
+                            <Text style={FavoriteStyles.modalButtonText}>Save Note</Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity onPress={() => setModalVisible(false)} style={FavoriteStyles.modalCancel}>
+                            <Text style={FavoriteStyles.modalButtonText}>Cancel</Text>
+                        </TouchableOpacity>
+
+                        {noteText !== '' && (
+                            <TouchableOpacity onPress={removeNote} style={FavoriteStyles.modalRemove}>
+                                <Text style={FavoriteStyles.modalButtonText}>Remove Note</Text>
+                            </TouchableOpacity>
+                        )}
+                    </View>
+                </View>
+            </Modal>
         </SafeAreaView>
     );
 };
