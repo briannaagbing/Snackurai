@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import SplashScreen from './Screens/SplashScreen'; 
 import Homepage from './Screens/Homepage';
 import Categories from './Screens/Categories';
 import NavigationStyles from './Styles/AppStyles';
@@ -8,7 +9,9 @@ import Breakfast from './Screens/Breakfast';
 import RiceBowl from './Screens/RiceBowl';
 import Ramen from './Screens/Ramen';
 import QuickSnacks from './Screens/QuickSnacks';
-import SplashScreen from './Screens/SplashScreen'; 
+import SideDishes from './Screens/SideDishes'; 
+import Desserts from './Screens/Desserts'; 
+
 
 const Stack = createNativeStackNavigator();
 
@@ -23,6 +26,8 @@ export default function App() {
         <Stack.Screen name="RiceBowl" component={RiceBowl} options={{ title: 'Snackurai 🥢' }}/>
         <Stack.Screen name="Ramen" component={Ramen} options={{ title: 'Snackurai 🥢' }}/>
         <Stack.Screen name="QuickSnacks" component={QuickSnacks} options={{ title: 'Snackurai 🥢' }}/>
+        <Stack.Screen name="SideDishes" component={SideDishes} options={{ title: 'Snackurai 🥢' }}/>
+        <Stack.Screen name="Desserts" component={Desserts} options={{ title: 'Snackurai 🥢' }}/>
       </Stack.Navigator>
     </NavigationContainer>
   );
