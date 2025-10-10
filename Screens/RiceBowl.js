@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text,FlatList, Image, SafeAreaView, TouchableOpacity } from 'react-native';
+import { View, Text, FlatList, Image, SafeAreaView, TouchableOpacity } from 'react-native';
 import styles from '../Styles/RecipeStyles';
 import Navbar from '../Components/Navbar';
 

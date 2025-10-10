@@ -29,7 +29,7 @@ export default function App() {
         />
         <Stack.Screen name="Home" component={Homepage} options={{ title: 'Snackurai 🥢' }} />
         <Stack.Screen name="Categories" component={Categories} options={{ title: 'Snackurai 🥢' }} />
-        <Stack.Screen name="Favorites" component={Favorites} options={{ title: 'Favorites ❤️' }} />
+        <Stack.Screen name="Favorites" component={Favorites} options={{ title: 'Snackurai 🥢' }} />
         <Stack.Screen name="Breakfast" component={Breakfast} options={{ title: 'Snackurai 🥢' }} />
         <Stack.Screen name="RiceBowl" component={RiceBowl} options={{ title: 'Snackurai 🥢' }} />
         <Stack.Screen name="Ramen" component={Ramen} options={{ title: 'Snackurai 🥢' }} />

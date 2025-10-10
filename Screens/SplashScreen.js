@@ -1,9 +1,9 @@
 import React from 'react';
-import { 
-    View, 
-    Text, 
-    TouchableOpacity, 
-    Image,  
+import {
+    View,
+    Text,
+    TouchableOpacity,
+    Image,
     StyleSheet
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -30,7 +30,7 @@ const SplashScreen = ({ navigation }) => {
 
                 <TouchableOpacity
                     style={styles.button}
-                    onPress={() => navigation.replace('Home')} 
+                    onPress={() => navigation.replace('Home')}
                 >
                     <Text style={styles.buttonText}>Get Started →</Text>
                 </TouchableOpacity>
