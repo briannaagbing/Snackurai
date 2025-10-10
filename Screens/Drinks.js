@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, FlatList, Image, SafeAreaView, TouchableOpacity } from 'react-native';
 import styles from '../Styles/RecipeStyles';
+import Navbar from '../Components/Navbar';
 
 const recipes = [
     {
@@ -165,7 +166,7 @@ const Drinks = ({ navigation }) => {
         <SafeAreaView style={styles.container}>
             <View style={styles.headerContainer}>
                 <Text style={styles.headerEmoji}>🍵</Text>
-                <Text style={styles.headerTitle}>Desserts</Text>
+                <Text style={styles.headerTitle}>Drinks</Text>
                 <Text style={styles.headerSubtitle}>Refreshing Sips to Pair with Every Meal</Text>
             </View>
 
@@ -177,22 +178,7 @@ const Drinks = ({ navigation }) => {
                 contentContainerStyle={{ paddingBottom: 100 }}
             />
 
-            <View style={styles.navbar}>
-                <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Home')}>
-                    <Text style={styles.navEmoji}>🏠</Text>
-                    <Text style={styles.navText}>Home</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Categories')}>
-                    <Text style={styles.navEmoji}>🍱</Text>
-                    <Text style={styles.navText}>Categories</Text>
-                </TouchableOpacity>
-
-                 <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Favorites')}>
-                    <Text style={styles.navEmoji}>❤️</Text>
-                    <Text style={styles.navText}>Favorites</Text>
-                </TouchableOpacity>
-            </View>
+            <Navbar navigation={navigation} />
         </SafeAreaView>
     );
 };

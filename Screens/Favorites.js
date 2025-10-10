@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, FlatList, Image, SafeAreaView, TouchableOpacity, Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import styles from '../Styles/RecipeStyles';
+import Navbar from '../Components/Navbar';
 
 const Favorites = ({ navigation }) => {
     const [favorites, setFavorites] = useState([]);
@@ -66,22 +67,7 @@ const Favorites = ({ navigation }) => {
                 />
             )}
 
-            <View style={styles.navbar}>
-                <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Home')}>
-                    <Text style={styles.navEmoji}>🏠</Text>
-                    <Text style={styles.navText}>Home</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Categories')}>
-                    <Text style={styles.navEmoji}>🍱</Text>
-                    <Text style={styles.navText}>Categories</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity style={styles.navItem}>
-                    <Text style={styles.navEmoji}>❤️</Text>
-                    <Text style={styles.navText}>Favorites</Text>
-                </TouchableOpacity>
-            </View>
+            <Navbar navigation={navigation} />
         </SafeAreaView>
     );
 };

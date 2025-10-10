@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, FlatList, Image, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import styles from '../Styles/RecipeStyles';
+import Navbar from '../Components/Navbar';
 
 const Breakfast = ({ navigation }) => {
     const renderRecipe = ({ item }) => (
@@ -29,28 +30,7 @@ const Breakfast = ({ navigation }) => {
                 contentContainerStyle={{ paddingBottom: 100 }}
             />
 
-            <View style={styles.navbar}>
-                <TouchableOpacity
-                    style={styles.navItem}
-                    onPress={() => navigation.navigate('Home')}
-                >
-                    <Text style={styles.navEmoji}>🏠</Text>
-                    <Text style={styles.navText}>Home</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                    style={styles.navItem}
-                    onPress={() => navigation.navigate('Categories')}
-                >
-                    <Text style={styles.navEmoji}>🍱</Text>
-                    <Text style={styles.navText}>Categories</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Favorites')}>
-                    <Text style={styles.navEmoji}>❤️</Text>
-                    <Text style={styles.navText}>Favorites</Text>
-                </TouchableOpacity>
-            </View>
+            <Navbar navigation={navigation} />
         </SafeAreaView>
     );
 };
