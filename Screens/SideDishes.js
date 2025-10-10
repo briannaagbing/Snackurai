@@ -127,7 +127,7 @@ const SideDishes = ({ navigation }) => {
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.headerContainer}>
-                <Text style={styles.headerEmoji}>🍳</Text>
+                <Text style={styles.headerEmoji}>🍤</Text>
                 <Text style={styles.headerTitle}>Side Dishes Recipes</Text>
                 <Text style={styles.headerSubtitle}>Quick Japanese Add-Ons for Every Plate</Text>
             </View>
