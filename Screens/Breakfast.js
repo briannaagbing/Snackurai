@@ -11,7 +11,7 @@ const recipes = [
         servings: '2',
         images: [
             { uri: 'https://www.justonecookbook.com/wp-content/uploads/2022/06/Miso-Soup-8271-II.jpg' },
-            { uri: 'https://cdn.prod.website-files.com/654369dcffba1c0eb478187e/6744c11ba2a596d59e1457d3_IMG_1917.jpeg' },
+            { uri: 'https://assets.epicurious.com/photos/63ceb68b7d88c936746ada44/1:1/w_4546,h_4546,c_limit/MisoSoup_RECIPE_012023_46093.jpg' },
             { uri: 'https://int.japanesetaste.com/cdn/shop/articles/mixed-miso-soup-recipe-japanese-taste.jpg?v=1737982159&width=5760' }
         ],
         description: 'A traditional Japanese soup made with dashi stock and miso paste, often served as a side dish in meals.',
@@ -176,11 +176,6 @@ const renderRecipe = ({ item }) => (
                 >
                     <Text style={styles.navEmoji}>🍱</Text>
                     <Text style={styles.navText}>Categories</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity style={styles.navItem}>
-                    <Text style={styles.navEmoji}>➕</Text>
-                    <Text style={styles.navText}>Add Recipe</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity style={styles.navItem}>

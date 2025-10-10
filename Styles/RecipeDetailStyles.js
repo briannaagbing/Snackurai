@@ -4,37 +4,32 @@ export default StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: '#FFFFFF',
+        paddingTop: 20,
     },
     scrollContainer: {
         paddingHorizontal: 16,
         paddingBottom: 100,
     },
-    headerContainer: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginTop: 20,
-        marginBottom: 10,
-        paddingHorizontal: 16,
-    },
-    backButton: {
-        fontSize: 24,
-        color: '#B04646',
-        marginRight: 10,
-    },
-    headerTitle: {
-        fontSize: 24,
-        fontWeight: '800',
-        color: '#B04646',
-    },
     imageContainer: {
-        width: '100%',
-        height: 300,
+        height: 400,
         marginBottom: 12,
     },
+    imageScrollContent: {
+        paddingHorizontal: 16,
+    },
+    imageWrapper: {
+        borderRadius: 16, 
+        overflow: 'hidden',
+        marginRight: 16,
+        shadowColor: '#000',
+        shadowOpacity: 0.2,
+        shadowRadius: 4,
+        elevation: 4,
+    },
     recipeImage: {
-        width: '100%',
-        height: 300,
-        borderRadius: 16,
+        height: 400,
+        borderRadius: 18,
+        resizeMode: 'cover',
     },
     indicatorContainer: {
         flexDirection: 'row',

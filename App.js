@@ -14,14 +14,17 @@ import Desserts from './Screens/Desserts';
 import Drinks from './Screens/Drinks';
 import RecipeDetail from './Screens/RecipeDetail';
 
-
 const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator initialRouteName="Splash" screenOptions={NavigationStyles}>
-        <Stack.Screen name="Splash" component={SplashScreen} options={{ headerShown: false }}/>
+        <Stack.Screen 
+          name="Splash" 
+          component={SplashScreen} 
+          options={{ headerShown: false }}
+        />
         <Stack.Screen name="Home" component={Homepage} options={{ title: 'Snackurai 🥢' }}/>
         <Stack.Screen name="Categories" component={Categories} options={{ title: 'Snackurai 🥢' }}/>
         <Stack.Screen name="Breakfast" component={Breakfast} options={{ title: 'Snackurai 🥢' }}/>
@@ -31,7 +34,7 @@ export default function App() {
         <Stack.Screen name="SideDishes" component={SideDishes} options={{ title: 'Snackurai 🥢' }}/>
         <Stack.Screen name="Desserts" component={Desserts} options={{ title: 'Snackurai 🥢' }}/>
         <Stack.Screen name="Drinks" component={Drinks} options={{ title: 'Snackurai 🥢' }}/>
-        <Stack.Screen name="RecipeDetail" component={RecipeDetail} options={{ headerShown: false }}/>
+        <Stack.Screen name="RecipeDetail" component={RecipeDetail} options={{title: 'Recipe Details 📋'}}/>
       </Stack.Navigator>
     </NavigationContainer>
   );

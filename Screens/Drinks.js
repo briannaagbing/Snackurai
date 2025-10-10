@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, FlatList, Image, SafeAreaView, TouchableOpacity } from 'react-native';
-import styles from '../Styles/DrinksStyles';
+import styles from '../Styles/RecipeStyles';
 
 const recipes = [
     {
@@ -186,11 +186,6 @@ const Drinks = ({ navigation }) => {
                 <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Categories')}>
                     <Text style={styles.navEmoji}>🍱</Text>
                     <Text style={styles.navText}>Categories</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity style={styles.navItem}>
-                    <Text style={styles.navEmoji}>➕</Text>
-                    <Text style={styles.navText}>Add Recipe</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity style={styles.navItem}>

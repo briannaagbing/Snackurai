@@ -1,56 +1,42 @@
 import React, { useState } from 'react';
-import { View, Text, Image, ScrollView, TouchableOpacity, SafeAreaView, Dimensions } from 'react-native';
+import { View, Text, Image, ScrollView, SafeAreaView, Dimensions } from 'react-native';
 import styles from '../Styles/RecipeDetailStyles';
 
-const RecipeDetail = ({ route, navigation }) => {
+const RecipeDetail = ({ route }) => {
     const { recipe } = route.params;
     const [currentIndex, setCurrentIndex] = useState(0);
     const { width } = Dimensions.get('window');
     const images = recipe.images || [];
 
     const handleScroll = (event) => {
-        const index = Math.round(event.nativeEvent.contentOffset.x / width -32);
+        const index = Math.round(event.nativeEvent.contentOffset.x / (width - 48));
         setCurrentIndex(index);
     };
 
     return (
         <SafeAreaView style={styles.container}>
-            <View style={styles.headerContainer}>
-                <TouchableOpacity onPress={() => navigation.goBack()}>
-                    <Text style={styles.backButton}>←</Text>
-                </TouchableOpacity>
-                <Text style={styles.headerTitle}>Recipe Details</Text>
-            </View>
-
             <ScrollView contentContainerStyle={styles.scrollContainer}>
                 <ScrollView
                     horizontal
-                    pagingEnabled={false} // 👈 disable built-in paging (it conflicts with spacing)
+                    pagingEnabled={false}
                     showsHorizontalScrollIndicator={false}
                     onScroll={handleScroll}
                     scrollEventThrottle={16}
                     style={[styles.imageContainer, { width }]}
-                    contentContainerStyle={{
-                        paddingHorizontal: 16, // equal padding left + right
-                    }}
-                    snapToInterval={width - 48} // 👈 snap with spacing between images
+                    contentContainerStyle={styles.imageScrollContent}
+                    snapToInterval={width - 48}
                     decelerationRate="fast"
-                    >
+                >
                     {images.map((img, index) => (
-                        <Image
-                        key={index}
-                        source={img}
-                        style={[
-                            styles.recipeImage,
-                            {
-                            width: width - 80, // slightly smaller width for visible gaps
-                            marginRight: 16,   // spacing between images
-                            borderRadius: 12,
-                            },
-                        ]}
-                        />
+                        <View key={index} style={styles.imageWrapper}>
+                            <Image
+                                source={img}
+                                style={[styles.recipeImage, { width: width - 80 }]}
+                            />
+                        </View>
                     ))}
                 </ScrollView>
+
                 {images.length > 1 && (
                     <View style={styles.indicatorContainer}>
                         {images.map((_, index) => (
@@ -64,6 +50,7 @@ const RecipeDetail = ({ route, navigation }) => {
                         ))}
                     </View>
                 )}
+
                 <Text style={styles.recipeTitle}>{recipe.name}</Text>
                 <Text style={styles.meta}>
                     ⏱ {(() => {
@@ -87,7 +74,6 @@ const RecipeDetail = ({ route, navigation }) => {
                 ))}
 
                 <View style={styles.spacer} />
-
                 <View style={styles.divider} />
 
                 <Text style={styles.sectionTitle}>Steps:</Text>

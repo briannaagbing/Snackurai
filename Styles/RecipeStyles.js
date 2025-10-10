@@ -41,6 +41,7 @@ export default StyleSheet.create({
         fontWeight: '800',
         color: '#B04646',
         marginBottom: 6,
+        textAlign: 'center',
     },
     meta: {
         fontSize: 13,

@@ -71,7 +71,7 @@ const recipes = [
         servings: '2',
         images: [
             { uri: 'https://www.justonecookbook.com/wp-content/uploads/2025/02/Katsudon-Pork-Cutlet-Rice-Bowl-0402-II-1024x1536.jpg' },
-            { uri: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Katsudon_001.jpg/1200px-Katsudon_001.jpg' },
+            { uri: 'https://int.japanesetaste.com/cdn/shop/articles/how-to-make-katsudon-pork-cutlet-rice-bowl-at-home-japanese-taste.jpg?v=1737982271&width=5760' },
             { uri: 'https://sudachirecipes.com/wp-content/uploads/2020/04/katsudon-sqr.jpg' }
         ],
         description: 'Pork Cutlet Bowl, A delicious rice bowl topped with a crispy pork cutlet simmered in a savory-sweet sauce with onions and eggs.',
@@ -130,7 +130,7 @@ const recipes = [
         images: [
             { uri: 'https://www.justonecookbook.com/wp-content/uploads/2020/04/Soy-Glazed-Eggplant-Donburi-0772-I.jpg' },
             { uri: 'https://d1yfn1dfres2va.cloudfront.net/012/d7/46/d746ce0eb17b3680857f2d34c41974b1_social01.jpg' },
-            { uri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpvp8uTbMGqi4wz9210lRckKnGIhG5BGDVxA&s' }
+            { uri: 'https://yutaka.london/_images/2024/8/1200/soyglazedauberginedonburi-1078.jpg' }
         ],
         description: 'A savory and satisfying rice bowl topped with tender eggplant glazed in a flavorful soy-based sauce, garnished with green onions and sesame seeds.',
         ingredients: [
@@ -192,11 +192,6 @@ const Ricebowl = ({ navigation }) => {
                 <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Categories')}>
                     <Text style={styles.navEmoji}>🍱</Text>
                     <Text style={styles.navText}>Categories</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity style={styles.navItem}>
-                    <Text style={styles.navEmoji}>➕</Text>
-                    <Text style={styles.navText}>Add Recipe</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity style={styles.navItem}>

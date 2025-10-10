@@ -136,11 +136,6 @@ const Homepage = ({ navigation }) => {
                 </TouchableOpacity>
 
                 <TouchableOpacity style={HomepageStyles.navItem}>
-                    <Text style={HomepageStyles.navEmoji}>➕</Text>
-                    <Text style={HomepageStyles.navText}>Add Recipe</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity style={HomepageStyles.navItem}>
                     <Text style={HomepageStyles.navEmoji}>❤️</Text>
                     <Text style={HomepageStyles.navText}>Favorites</Text>
                 </TouchableOpacity>
