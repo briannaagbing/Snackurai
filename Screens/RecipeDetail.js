@@ -10,35 +10,39 @@ const RecipeDetail = ({ route }) => {
     const { width } = Dimensions.get('window');
     const images = recipe.images || [];
 
+    const uniqueId = `${category}-${recipe.id}`; // consistent unique ID
+
     const handleScroll = (event) => {
         const index = Math.round(event.nativeEvent.contentOffset.x / (width - 48));
         setCurrentIndex(index);
     };
 
+    // Check if this recipe is already in favorites
+    const checkFavorite = async () => {
+        try {
+            const favorites = await AsyncStorage.getItem('favorites');
+            const parsed = favorites ? JSON.parse(favorites) : [];
+            setIsFavorited(parsed.some(fav => fav.uniqueId === uniqueId));
+        } catch (error) {
+            console.error('Error checking favorite:', error);
+        }
+    };
+
     useEffect(() => {
-        const checkFavorite = async () => {
-            try {
-                const favorites = await AsyncStorage.getItem('favorites');
-                const parsed = favorites ? JSON.parse(favorites) : [];
-                const uniqueId = `${category}-${recipe.name}`;
-                setIsFavorited(parsed.some(fav => fav.uniqueId === uniqueId));
-            } catch (error) {
-                console.error('Error checking favorite:', error);
-            }
-        };
-        if (category) checkFavorite();
-    }, [category, recipe.name]);
+        checkFavorite();
+    }, []);
 
     const toggleFavorite = async () => {
         try {
             const favorites = await AsyncStorage.getItem('favorites');
             let parsed = favorites ? JSON.parse(favorites) : [];
-            const uniqueId = `${category}-${recipe.name}`;
+
             if (isFavorited) {
                 parsed = parsed.filter(fav => fav.uniqueId !== uniqueId);
             } else {
                 parsed.push({ ...recipe, uniqueId });
             }
+
             await AsyncStorage.setItem('favorites', JSON.stringify(parsed));
             setIsFavorited(!isFavorited);
         } catch (error) {
@@ -49,6 +53,7 @@ const RecipeDetail = ({ route }) => {
     return (
         <SafeAreaView style={styles.container}>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
+                {/* Image Carousel */}
                 <ScrollView
                     horizontal
                     pagingEnabled={false}
@@ -70,6 +75,7 @@ const RecipeDetail = ({ route }) => {
                     ))}
                 </ScrollView>
 
+                {/* Dot Indicators */}
                 {images.length > 1 && (
                     <View style={styles.indicatorContainer}>
                         {images.map((_, index) => (
@@ -84,12 +90,15 @@ const RecipeDetail = ({ route }) => {
                     </View>
                 )}
 
+                {/* Title + Favorite Toggle */}
                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
                     <Text style={styles.recipeTitle}>{recipe.name}</Text>
                     <TouchableOpacity onPress={toggleFavorite} style={{ marginLeft: 10 }}>
                         <Text style={styles.favoriteButton}>{isFavorited ? '❤️' : '🤍'}</Text>
                     </TouchableOpacity>
                 </View>
+
+                {/* Time & Servings */}
                 <Text style={styles.meta}>
                     ⏱ {(() => {
                         if (recipe.time) return recipe.time;
@@ -99,6 +108,7 @@ const RecipeDetail = ({ route }) => {
                     })()}   🍽 Servings: {recipe.servings}
                 </Text>
 
+                {/* Description */}
                 {recipe.description && (
                     <>
                         <Text style={styles.description}>{recipe.description}</Text>
@@ -106,6 +116,7 @@ const RecipeDetail = ({ route }) => {
                     </>
                 )}
 
+                {/* Ingredients */}
                 <Text style={styles.sectionTitle}>Ingredients:</Text>
                 {recipe.ingredients.map((ingredient, index) => (
                     <Text key={index} style={styles.textItem}>• {ingredient}</Text>
@@ -114,6 +125,7 @@ const RecipeDetail = ({ route }) => {
                 <View style={styles.spacer} />
                 <View style={styles.divider} />
 
+                {/* Steps */}
                 <Text style={styles.sectionTitle}>Steps:</Text>
                 {recipe.steps.map((step, index) => (
                     <Text key={index} style={styles.textItem}>{index + 1}. {step}</Text>
