@@ -20,20 +20,20 @@ const RecipeDetail = ({ route }) => {
             try {
                 const favorites = await AsyncStorage.getItem('favorites');
                 const parsed = favorites ? JSON.parse(favorites) : [];
-                const uniqueId = `${category}-${recipe.id}`;
+                const uniqueId = `${category}-${recipe.name}`;
                 setIsFavorited(parsed.some(fav => fav.uniqueId === uniqueId));
             } catch (error) {
                 console.error('Error checking favorite:', error);
             }
         };
         if (category) checkFavorite();
-    }, [category, recipe.id]);
+    }, [category, recipe.name]);
 
     const toggleFavorite = async () => {
         try {
             const favorites = await AsyncStorage.getItem('favorites');
             let parsed = favorites ? JSON.parse(favorites) : [];
-            const uniqueId = `${category}-${recipe.id}`;
+            const uniqueId = `${category}-${recipe.name}`;
             if (isFavorited) {
                 parsed = parsed.filter(fav => fav.uniqueId !== uniqueId);
             } else {

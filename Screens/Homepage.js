@@ -1285,7 +1285,7 @@ const Homepage = ({ navigation }) => {
                     <Text style={HomepageStyles.navText}>Categories</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity style={HomepageStyles.navItem}>
+                <TouchableOpacity style={HomepageStyles.navItem} onPress={() => navigation.navigate('Favorites')}>
                     <Text style={HomepageStyles.navEmoji}>❤️</Text>
                     <Text style={HomepageStyles.navText}>Favorites</Text>
                 </TouchableOpacity>
