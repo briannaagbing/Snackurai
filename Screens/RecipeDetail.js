@@ -1,16 +1,49 @@
-import React, { useState } from 'react';
-import { View, Text, Image, ScrollView, SafeAreaView, Dimensions } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, Image, ScrollView, SafeAreaView, Dimensions, TouchableOpacity } from 'react-native';
 import styles from '../Styles/RecipeDetailStyles';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const RecipeDetail = ({ route }) => {
-    const { recipe } = route.params;
+    const { recipe, category } = route.params;
     const [currentIndex, setCurrentIndex] = useState(0);
+    const [isFavorited, setIsFavorited] = useState(false);
     const { width } = Dimensions.get('window');
     const images = recipe.images || [];
 
     const handleScroll = (event) => {
         const index = Math.round(event.nativeEvent.contentOffset.x / (width - 48));
         setCurrentIndex(index);
+    };
+
+    useEffect(() => {
+        const checkFavorite = async () => {
+            try {
+                const favorites = await AsyncStorage.getItem('favorites');
+                const parsed = favorites ? JSON.parse(favorites) : [];
+                const uniqueId = `${category}-${recipe.id}`;
+                setIsFavorited(parsed.some(fav => fav.uniqueId === uniqueId));
+            } catch (error) {
+                console.error('Error checking favorite:', error);
+            }
+        };
+        if (category) checkFavorite();
+    }, [category, recipe.id]);
+
+    const toggleFavorite = async () => {
+        try {
+            const favorites = await AsyncStorage.getItem('favorites');
+            let parsed = favorites ? JSON.parse(favorites) : [];
+            const uniqueId = `${category}-${recipe.id}`;
+            if (isFavorited) {
+                parsed = parsed.filter(fav => fav.uniqueId !== uniqueId);
+            } else {
+                parsed.push({ ...recipe, uniqueId });
+            }
+            await AsyncStorage.setItem('favorites', JSON.stringify(parsed));
+            setIsFavorited(!isFavorited);
+        } catch (error) {
+            console.error('Error toggling favorite:', error);
+        }
     };
 
     return (
@@ -51,7 +84,12 @@ const RecipeDetail = ({ route }) => {
                     </View>
                 )}
 
-                <Text style={styles.recipeTitle}>{recipe.name}</Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={styles.recipeTitle}>{recipe.name}</Text>
+                    <TouchableOpacity onPress={toggleFavorite} style={{ marginLeft: 10 }}>
+                        <Text style={styles.favoriteButton}>{isFavorited ? '❤️' : '🤍'}</Text>
+                    </TouchableOpacity>
+                </View>
                 <Text style={styles.meta}>
                     ⏱ {(() => {
                         if (recipe.time) return recipe.time;

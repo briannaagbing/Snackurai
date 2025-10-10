@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import SplashScreen from './Screens/SplashScreen';
 import Homepage from './Screens/Homepage';
 import Categories from './Screens/Categories';
+import Favorites from './Screens/Favorites';
 import NavigationStyles from './Styles/AppStyles';
 import Breakfast from './Screens/Breakfast';
 import RiceBowl from './Screens/RiceBowl';

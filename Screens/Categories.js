@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, FlatList, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { CategoriesStyles } from '../Styles/CategoriesStyles';
+import { CategoriesStyles } from '../Styles/CategoriesStyles';                                                                                              
 
 const categories = [
     { id: '1', name: '🍳 Breakfast Recipes', screen: 'Breakfast' },
@@ -60,7 +60,7 @@ const Categories = ({ navigation }) => {
                     <Text style={CategoriesStyles.navText}>Categories</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Favorites')}>
+                <TouchableOpacity style={CategoriesStyles.navItem} onPress={() => navigation.navigate('Favorites')}>
                     <Text style={CategoriesStyles.navEmoji}>❤️</Text>
                     <Text style={CategoriesStyles.navText}>Favorites</Text>
                 </TouchableOpacity>
