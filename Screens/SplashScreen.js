@@ -1,5 +1,12 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Image, SafeAreaView } from 'react-native';
+import { 
+    View, 
+    Text, 
+    TouchableOpacity, 
+    Image,  
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { SplashStyles } from '../Styles/SplashStyles';
 
 const SplashScreen = ({ navigation }) => {
     return (
@@ -7,17 +14,17 @@ const SplashScreen = ({ navigation }) => {
             <View style={styles.content}>
                 <Text style={styles.logo}>SNACKURAI 🥢</Text>
 
-                <View style={styles.imageContainer}>
+                <View style={SplashStyles.imageContainer}>
                     <Image
                         source={{
                             uri: 'https://cdn-icons-png.flaticon.com/512/1623/1623786.png',
                         }}
-                        style={styles.ramenImage}
+                        style={SplashStyles.ramenImage}
                     />
                 </View>
 
-                <Text style={styles.mainTitle}>THE TASTE OF JAPANESE FOOD</Text>
-                <Text style={styles.subtitle}>
+                <Text style={SplashStyles.mainTitle}>THE TASTE OF JAPANESE FOOD</Text>
+                <Text style={SplashStyles.subtitle}>
                     Feel the taste of the most popular Japanese foods from anywhere and anytime.
                 </Text>
 
@@ -25,7 +32,7 @@ const SplashScreen = ({ navigation }) => {
                     style={styles.button}
                     onPress={() => navigation.replace('Home')} 
                 >
-                    <Text style={styles.buttonText}>Get Started →</Text>
+                    <Text style={SplashStyles.buttonText}>Get Started →</Text>
                 </TouchableOpacity>
             </View>
         </SafeAreaView>

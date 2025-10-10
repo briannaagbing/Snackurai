@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, ScrollView, Image } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const Homepage = ({ navigation }) => {
     return (
@@ -15,7 +16,7 @@ const Homepage = ({ navigation }) => {
                 <View style={styles.sectionHeader}>
                     <Text style={styles.sectionTitle}>🍱 Categories</Text>
                     <TouchableOpacity onPress={() => navigation.navigate('Categories')}>
-                        <Text style={styles.seeAll}>See All →</Text>
+                        <Text style={HomepageStyles.seeAll}>See All →</Text>
                     </TouchableOpacity>
                 </View>
 
@@ -126,16 +127,16 @@ const Homepage = ({ navigation }) => {
                 </TouchableOpacity>
 
                 <TouchableOpacity
-                    style={styles.navItem}
+                    style={HomepageStyles.navItem}
                     onPress={() => navigation.navigate('Categories')}
                 >
-                    <Text style={styles.navEmoji}>🍱</Text>
-                    <Text style={styles.navText}>Categories</Text>
+                    <Text style={HomepageStyles.navEmoji}>🍱</Text>
+                    <Text style={HomepageStyles.navText}>Categories</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity style={styles.navItem}>
-                    <Text style={styles.navEmoji}>❤️</Text>
-                    <Text style={styles.navText}>Favorites</Text>
+                <TouchableOpacity style={HomepageStyles.navItem}>
+                    <Text style={HomepageStyles.navEmoji}>❤️</Text>
+                    <Text style={HomepageStyles.navText}>Favorites</Text>
                 </TouchableOpacity>
             </View>
         </SafeAreaView>
