@@ -9,8 +9,9 @@ import Breakfast from './Screens/Breakfast';
 import RiceBowl from './Screens/RiceBowl';
 import Ramen from './Screens/Ramen';
 import QuickSnacks from './Screens/QuickSnacks';
-import SideDishes from './Screens/SideDishes'; 
-import Desserts from './Screens/Desserts'; 
+import SideDishes from './Screens/SideDishes';
+import Desserts from './Screens/Desserts';
+import RecipeDetail from './Screens/RecipeDetail';
 
 
 const Stack = createNativeStackNavigator();
@@ -28,6 +29,7 @@ export default function App() {
         <Stack.Screen name="QuickSnacks" component={QuickSnacks} options={{ title: 'Snackurai 🥢' }}/>
         <Stack.Screen name="SideDishes" component={SideDishes} options={{ title: 'Snackurai 🥢' }}/>
         <Stack.Screen name="Desserts" component={Desserts} options={{ title: 'Snackurai 🥢' }}/>
+        <Stack.Screen name="RecipeDetail" component={RecipeDetail} options={{ headerShown: false }}/>
       </Stack.Navigator>
     </NavigationContainer>
   );

@@ -9,6 +9,7 @@ const recipes = [
         time: '15 minutes',
         servings: '2',
         image: { uri: 'https://www.justonecookbook.com/wp-content/uploads/2022/06/Miso-Soup-8271-II.jpg' },
+        description: 'A traditional Japanese soup made with dashi stock and miso paste, often served as a side dish in meals.',
         ingredients: [
             '2 cups (480 ml) dashi (Japanese soup stock)',
             '2–3 tablespoons miso paste (white or red)',
@@ -27,10 +28,11 @@ const recipes = [
     },
     {
         id: '2',
-        name: '🥕 Kenchin Jiru (Vegetable Soup)',
+        name: '🥕 Kenchin Jiru',
         time: '35 minutes',
         servings: '2–3',
         image: { uri: 'https://www.justonecookbook.com/wp-content/uploads/2020/11/Kenchinjiru-0997-III.jpg' },
+        description: 'A hearty Japanese vegetable soup made with tofu and a variety of root vegetables, perfect for a nutritious breakfast.',
         ingredients: [
             '1 tbsp sesame oil',
             '1/2 block firm tofu (crumbled)',
@@ -54,10 +56,11 @@ const recipes = [
     },
     {
         id: '3',
-        name: '🍚 Tamago Kake Gohan (Egg Over Rice)',
+        name: '🍚 Tamago Kake Gohan',
         time: '3–5 minutes',
         servings: '1',
         image: { uri: 'https://www.justonecookbook.com/wp-content/uploads/2024/04/Tamago-Kake-Gohan-Japanese-Egg-on-Rice-2613-II-1024x1536.jpg' },
+        description: 'A simple and comforting Japanese breakfast dish consisting of a raw egg mixed with hot rice and soy sauce.',
         ingredients: [
             '1 hot bowl of cooked Japanese rice',
             '1 fresh egg',
@@ -74,10 +77,11 @@ const recipes = [
     },
     {
         id: '4',
-        name: '🐟 Grilled Salmon (Shiozake)',
+        name: '🐟 Shiozake',
         time: '25–30 minutes',
         servings: '1',
         image: { uri: 'https://sudachirecipes.com/wp-content/uploads/2022/08/salmon-shiozake-thumbnail.jpg' },
+        description: 'A classic Japanese breakfast item featuring lightly salted and grilled salmon, often served with rice and miso soup.',
         ingredients: [
             '1 salmon fillet (skin-on)',
             '1/2 teaspoon sea salt',
@@ -92,10 +96,11 @@ const recipes = [
     },
     {
         id: '5',
-        name: '🍠 Sweet Potato (Yaki Imo)',
+        name: '🍠 Yaki Imo',
         time: '60–75 minutes',
         servings: '1',
         image: { uri: 'https://www.justonecookbook.com/wp-content/uploads/2021/11/Baked-Japanese-Sweet-Potatoes-4369-II.jpg' },
+        description: 'A simple and healthy Japanese breakfast option, featuring whole roasted sweet potatoes with a naturally sweet flavor.',   
         ingredients: [
             '1 Japanese sweet potato (Satsumaimo preferred)',
             'Optional: butter or honey',
@@ -111,26 +116,10 @@ const recipes = [
 
 const Breakfast = ({ navigation }) => {
 const renderRecipe = ({ item }) => (
-    <View style={styles.card}>
-        <Text style={styles.recipeTitle}>{item.name}</Text>
-        <Text style={styles.meta}>⏱ {item.time}   🍽 Servings: {item.servings}</Text>
-
+    <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('RecipeDetail', { recipe: item })}>
         <Image source={item.image} style={styles.recipeImage} />
-
-        <View style={styles.divider} />
-
-        <Text style={styles.sectionTitle}>Ingredients:</Text>
-        {item.ingredients.map((ingredient, index) => (
-            <Text key={index} style={styles.textItem}>• {ingredient}</Text>
-        ))}
-
-        <View style={styles.separator} />
-
-        <Text style={styles.sectionTitle}>Steps:</Text>
-        {item.steps.map((step, index) => (
-            <Text key={index} style={styles.textItem}>{index + 1}. {step}</Text>
-        ))}
-    </View>
+        <Text style={styles.recipeTitle}>{item.name}</Text>
+    </TouchableOpacity>
 );
 
 

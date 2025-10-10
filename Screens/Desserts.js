@@ -181,33 +181,10 @@ const recipes = [
 
 const Desserts = ({ navigation }) => {
     const renderRecipe = ({ item }) => (
-        <View style={styles.card}>
-            <Text style={styles.recipeTitle}>{item.name}</Text>
-            <Text style={styles.meta}>
-                ⏱ Prep Time: {item.prepTime}{"\n"}
-                ⏱ Chill/Cook Time: {item.chillTime}{"\n"}
-                🍽 Servings: {item.servings}
-            </Text>
-            
-
+        <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('RecipeDetail', { recipe: item })}>
             <Image source={{ uri: item.image }} style={styles.recipeImage} />
-
-            <View style={styles.divider} />
-
-            <Text style={styles.sectionTitle}>Ingredients:</Text>
-            {item.ingredients.map((ingredient, index) => (
-                <Text key={index} style={styles.textItem}>• {ingredient}</Text>
-            ))}
-
-            <View style={styles.spacer} />
-
-            <View style={styles.divider} />
-
-            <Text style={styles.sectionTitle}>Steps:</Text>
-            {item.steps.map((step, index) => (
-                <Text key={index} style={styles.textItem}>{index + 1}. {step}</Text>
-            ))}
-        </View>
+            <Text style={styles.recipeTitle}>{item.name}</Text>
+        </TouchableOpacity>
     );
 
     return (
