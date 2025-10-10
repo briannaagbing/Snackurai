@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { HomepageStyles } from '../Styles/HomepageStyles'; // Adjust the path as needed
+import { HomepageStyles } from '../Styles/HomepageStyles'; 
 
 const Homepage = ({ navigation }) => {
     return (
@@ -133,6 +133,11 @@ const Homepage = ({ navigation }) => {
                 >
                     <Text style={HomepageStyles.navEmoji}>🍱</Text>
                     <Text style={HomepageStyles.navText}>Categories</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={HomepageStyles.navItem}>
+                    <Text style={HomepageStyles.navEmoji}>➕</Text>
+                    <Text style={HomepageStyles.navText}>Add Recipe</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity style={HomepageStyles.navItem}>

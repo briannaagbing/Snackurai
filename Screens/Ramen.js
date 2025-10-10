@@ -191,6 +191,11 @@ const Ramen = ({ navigation }) => {
                 </TouchableOpacity>
 
                 <TouchableOpacity style={styles.navItem}>
+                    <Text style={styles.navEmoji}>➕</Text>
+                    <Text style={styles.navText}>Add Recipe</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={styles.navItem}>
                     <Text style={styles.navEmoji}>❤️</Text>
                     <Text style={styles.navText}>Favorites</Text>
                 </TouchableOpacity>
