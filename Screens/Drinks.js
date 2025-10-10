@@ -9,6 +9,7 @@ const recipes = [
         time: '5 minutes',
         servings: '1',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2023/07/Iced-Matcha-Latte-0331-V-768x1152.jpg',
+        description: 'A creamy and vibrant Japanese green tea latte made with matcha powder and milk, served hot or iced for a refreshing treat.',
         ingredients: [
             '1 teaspoon matcha powder',
             '2 tablespoons hot water',
@@ -30,6 +31,7 @@ const recipes = [
         time: '5 minutes',
         servings: '1',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2024/12/Yuzu-Syrup-5013-II-760x1140.jpg',
+        description: 'A refreshing and tangy Japanese citrus drink made with yuzu juice, perfect for a hot day or as a zesty treat.',
         ingredients: [
             '2 tablespoons yuzu juice (or mix lemon + lime juice as substitute)',
             '1 tablespoon honey or sugar syrup',
@@ -49,6 +51,7 @@ const recipes = [
         time: '7-8 minutes',
         servings: '1',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2023/09/Iced-Hojicha-Latte-3625-III-a-760x1140.jpg',
+        description: 'A warm and comforting Japanese roasted green tea latte made with hōjicha leaves and milk, offering a unique nutty flavor.',
         ingredients: [
             '1 tablespoon hōjicha tea leaves (or 1 tea bag)',
             '1 cup milk',
@@ -67,6 +70,7 @@ const recipes = [
         time: '5 minutes',
         servings: '1',
         image: 'https://www.chopstickchronicles.com/wp-content/uploads/2016/09/calpis-12-768x768.jpg',
+        description: 'A popular Japanese soft drink with a unique sweet and tangy flavor, made from fermented milk and often enjoyed mixed with soda water for a fizzy treat.',
         ingredients: [
             '3 tablespoons plain yogurt',
             '1 tablespoon lemon juice',
@@ -87,6 +91,7 @@ const recipes = [
         time: '5 minutes',
         servings: '1',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2024/11/Showa-style-Japanese-Strawberry-Milk-6741-II.jpg',
+        description: 'A nostalgic Japanese strawberry milk drink made with fresh strawberries and milk, sweetened to perfection for a delightful treat.',
         ingredients: [
             '5–6 fresh strawberries',
             '1 tablespoon sugar',
@@ -106,6 +111,7 @@ const recipes = [
         time: '10 minutes',
         servings: '1-2',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2020/04/Royal-Milk-Tea-4740-IV-760x1140.jpg',
+        description: 'A rich and creamy Japanese milk tea made with black tea and milk, sweetened to taste, perfect for a cozy afternoon drink.',
         ingredients: [
             '1 cup (240 ml) water',
             '1 cup (240 ml) whole milk (or any milk of choice)',
