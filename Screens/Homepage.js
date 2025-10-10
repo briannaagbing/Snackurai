@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, Image, TextInput, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { recipes } from '../Components/recipes'; 
 import { HomepageStyles } from '../Styles/HomepageStyles';
 
 const categories = [
@@ -15,8 +16,14 @@ const categories = [
 
 const Homepage = ({ navigation }) => {
     const [searchQuery, setSearchQuery] = useState('');
-    const allItems = [...categories.map(c => ({ ...c, type: 'category' })), ...recipes.map(r => ({ ...r, type: 'recipe' }))];
-    const filteredItems = searchQuery ? allItems.filter(item => item.name.toLowerCase().includes(searchQuery.toLowerCase())) : [];
+    // const allItems = [...categories.map(c => ({ ...c, type: 'category' })), ...recipes.map(r => ({ ...r, type: 'recipe' }))];
+    // const filteredItems = searchQuery ? allItems.filter(item => item.name.toLowerCase().includes(searchQuery.toLowerCase())) : [];
+    const allRecipes = Object.values(recipes).flat();
+    const filteredItems = searchQuery
+        ? allRecipes.filter(recipe =>
+                recipe.name.toLowerCase().includes(searchQuery.toLowerCase())
+            )
+        : [];
 
     return (
         <SafeAreaView style={HomepageStyles.container}>
@@ -35,13 +42,14 @@ const Homepage = ({ navigation }) => {
                     renderItem={({ item }) => (
                         <TouchableOpacity
                             style={HomepageStyles.resultItem}
-                            onPress={() => {
-                                if (item.type === 'category') {
-                                    navigation.navigate(item.screen);
-                                } else {
-                                    navigation.navigate('RecipeDetail', { recipe: item });
-                                }
-                            }}
+                            // onPress={() => {
+                            //     if (item.type === 'category') {
+                            //         navigation.navigate(item.screen);
+                            //     } else {
+                            //         navigation.navigate('RecipeDetail', { recipe: item });
+                            //     }
+                            // }}
+                            onPress={() => navigation.navigate('RecipeDetail', { recipe: item })}
                         >
                             <Text style={HomepageStyles.resultText}>{item.name}</Text>
                         </TouchableOpacity>
