@@ -1,4 +1,4 @@
-const recipes = {
+export const recipes = {
   // BREAKFAST RECIPES 
   breakfast: [
     {
@@ -959,10 +959,10 @@ desserts: [
     'Serve immediately with toppings of your choice.',
   ],
 },
-
+],
 // DRINKS RECIPE
-const drinks = [
-  {
+drinks: [
+{
     id: '1',
     name: 'Matcha Latte',
     time: '5 minutes',
@@ -1110,7 +1110,7 @@ const drinks = [
       'Serve warm — or chill and pour over ice for Iced Royal Milk Tea.',
     ],
   },
-];
+],
 
 
   };
