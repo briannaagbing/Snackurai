@@ -121,7 +121,7 @@ const recipes = [
             { uri: 'https://int.japanesetaste.com/cdn/shop/articles/how-to-make-yaki-imo-baked-japanese-sweet-potato-japanese-taste.jpg?v=1737982163&width=5760' },
             { uri: 'https://chefjacooks.com/wp-content/uploads/2021/12/yakiimo-1.jpg' }
         ],
-        description: 'A simple and healthy Japanese breakfast option, featuring whole roasted sweet potatoes with a naturally sweet flavor.',   
+        description: 'A simple and healthy Japanese breakfast option, featuring whole roasted sweet potatoes with a naturally sweet flavor.',
         ingredients: [
             '1 Japanese sweet potato (Satsumaimo preferred)',
             'Optional: butter or honey',
@@ -136,12 +136,12 @@ const recipes = [
 ];
 
 const Breakfast = ({ navigation }) => {
-const renderRecipe = ({ item }) => (
-    <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('RecipeDetail', { recipe: item })}>
-        <Image source={item.images[0]} style={styles.recipeImage} />
-        <Text style={styles.recipeTitle}>{item.name}</Text>
-    </TouchableOpacity>
-);
+    const renderRecipe = ({ item }) => (
+        <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('RecipeDetail', { recipe: item })}>
+            <Image source={item.images[0]} style={styles.recipeImage} />
+            <Text style={styles.recipeTitle}>{item.name}</Text>
+        </TouchableOpacity>
+    );
 
 
     return (
@@ -178,7 +178,7 @@ const renderRecipe = ({ item }) => (
                     <Text style={styles.navText}>Categories</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity style={styles.navItem}>
+                <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Favorites')}>
                     <Text style={styles.navEmoji}>❤️</Text>
                     <Text style={styles.navText}>Favorites</Text>
                 </TouchableOpacity>

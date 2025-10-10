@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import SplashScreen from './Screens/SplashScreen'; 
+import SplashScreen from './Screens/SplashScreen';
 import Homepage from './Screens/Homepage';
 import Categories from './Screens/Categories';
 import NavigationStyles from './Styles/AppStyles';
@@ -21,21 +21,22 @@ export default function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator initialRouteName="Splash" screenOptions={NavigationStyles}>
-        <Stack.Screen 
-          name="Splash" 
-          component={SplashScreen} 
+        <Stack.Screen
+          name="Splash"
+          component={SplashScreen}
           options={{ headerShown: false }}
         />
-        <Stack.Screen name="Home" component={Homepage} options={{ title: 'Snackurai 🥢' }}/>
-        <Stack.Screen name="Categories" component={Categories} options={{ title: 'Snackurai 🥢' }}/>
-        <Stack.Screen name="Breakfast" component={Breakfast} options={{ title: 'Snackurai 🥢' }}/>
-        <Stack.Screen name="RiceBowl" component={RiceBowl} options={{ title: 'Snackurai 🥢' }}/>
-        <Stack.Screen name="Ramen" component={Ramen} options={{ title: 'Snackurai 🥢' }}/>
-        <Stack.Screen name="QuickSnacks" component={QuickSnacks} options={{ title: 'Snackurai 🥢' }}/>
-        <Stack.Screen name="SideDishes" component={SideDishes} options={{ title: 'Snackurai 🥢' }}/>
-        <Stack.Screen name="Desserts" component={Desserts} options={{ title: 'Snackurai 🥢' }}/>
-        <Stack.Screen name="Drinks" component={Drinks} options={{ title: 'Snackurai 🥢' }}/>
-        <Stack.Screen name="RecipeDetail" component={RecipeDetail} options={{title: 'Recipe Details 📋'}}/>
+        <Stack.Screen name="Home" component={Homepage} options={{ title: 'Snackurai 🥢' }} />
+        <Stack.Screen name="Categories" component={Categories} options={{ title: 'Snackurai 🥢' }} />
+        <Stack.Screen name="Favorites" component={Favorites} options={{ title: 'Favorites ❤️' }} />
+        <Stack.Screen name="Breakfast" component={Breakfast} options={{ title: 'Snackurai 🥢' }} />
+        <Stack.Screen name="RiceBowl" component={RiceBowl} options={{ title: 'Snackurai 🥢' }} />
+        <Stack.Screen name="Ramen" component={Ramen} options={{ title: 'Snackurai 🥢' }} />
+        <Stack.Screen name="QuickSnacks" component={QuickSnacks} options={{ title: 'Snackurai 🥢' }} />
+        <Stack.Screen name="SideDishes" component={SideDishes} options={{ title: 'Snackurai 🥢' }} />
+        <Stack.Screen name="Desserts" component={Desserts} options={{ title: 'Snackurai 🥢' }} />
+        <Stack.Screen name="Drinks" component={Drinks} options={{ title: 'Snackurai 🥢' }} />
+        <Stack.Screen name="RecipeDetail" component={RecipeDetail} options={{ title: 'Recipe Details 📋' }} />
       </Stack.Navigator>
     </NavigationContainer>
   );

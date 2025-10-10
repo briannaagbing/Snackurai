@@ -183,7 +183,7 @@ const QuickSnacks = ({ navigation }) => {
                     <Text style={styles.navText}>Categories</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity style={styles.navItem}>
+                  <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Favorites')}>
                     <Text style={styles.navEmoji}>❤️</Text>
                     <Text style={styles.navText}>Favorites</Text>
                 </TouchableOpacity>
