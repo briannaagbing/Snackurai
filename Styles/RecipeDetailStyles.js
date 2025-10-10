@@ -12,6 +12,7 @@ export default StyleSheet.create({
     headerContainer: {
         flexDirection: 'row',
         alignItems: 'center',
+        justifyContent: 'space-between',
         marginTop: 20,
         marginBottom: 10,
         paddingHorizontal: 16,
@@ -24,6 +25,10 @@ export default StyleSheet.create({
     headerTitle: {
         fontSize: 24,
         fontWeight: '800',
+        color: '#B04646',
+    },
+    favoriteButton: {
+        fontSize: 24,
         color: '#B04646',
     },
     imageContainer: {
