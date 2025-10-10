@@ -26,11 +26,27 @@ export default StyleSheet.create({
         fontWeight: '800',
         color: '#B04646',
     },
+    imageContainer: {
+        width: '100%',
+        height: 300,
+        marginBottom: 12,
+    },
     recipeImage: {
         width: '100%',
         height: 300,
         borderRadius: 16,
+    },
+    indicatorContainer: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
         marginBottom: 12,
+    },
+    dot: {
+        width: 8,
+        height: 8,
+        borderRadius: 4,
+        marginHorizontal: 4,
     },
     recipeTitle: {
         fontSize: 22,

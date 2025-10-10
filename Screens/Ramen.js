@@ -5,10 +5,15 @@ import styles from '../Styles/RecipeStyles';
 const recipes = [
     {
         id: '1',
-        name: '⛩️ Shoyu Ramen (Soy Sauce Ramen)',
+        name: '⛩️ Shoyu Ramen',
         time: '45–60 minutes',
         servings: '2',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2023/04/Shoyu-Ramen-8285-II-1024x1536.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2023/04/Shoyu-Ramen-8285-II-1024x1536.jpg' },
+            { uri: 'https://static01.nyt.com/images/2024/01/10/multimedia/ND-Shoyu-Ramen-qflv/ND-Shoyu-Ramen-qflv-mediumSquareAt3X.jpg' },
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2023/04/Spicy-Shoyu-Ramen-8055-I.jpg' }
+        ],
+        description: 'Soy Sauce Ramen, a classic Japanese noodle soup with a savory soy-based broth, topped with chashu pork, soft-boiled eggs, and green onions.',
         ingredients: [
             '4 cups (1 liter) chicken stock or dashi',
             '1 ½ tablespoons soy sauce',
@@ -41,7 +46,12 @@ const recipes = [
         name: '🍥 Miso Ramen',
         time: '45–55 minutes',
         servings: '2',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2019/05/Miso-Ramen-II.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2019/05/Miso-Ramen-II.jpg' },
+            { uri: 'https://images.getrecipekit.com/20230426094845-miso-20chashu-20ramen.jpg?aspect_ratio=16:9&quality=90&' },
+            { uri: 'https://hikarimiso.com/wp-content/uploads/2024/05/Trimmed_03_Miso-Ramen_02_M.jpg' }
+        ],
+        description: 'Miso Ramen, a flavorful Japanese noodle soup with a rich miso-based broth, topped with corn, bean sprouts, chashu pork, and green onions.',
         ingredients: [
             '4 cups (1 liter) chicken or pork broth',
             '2 tablespoons miso paste (red or mixed)',
@@ -72,10 +82,15 @@ const recipes = [
     },
     {
         id: '3',
-        name: '🐷 Tonkotsu Ramen (Simplified Version)',
+        name: '🐷 Tonkotsu Ramen',
         time: '1 hour',
         servings: '1',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2025/05/Easy-Tonkotsu-Ramen-Recipe-8642-I-1-1200x800.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2025/05/Easy-Tonkotsu-Ramen-Recipe-8642-I-1-1200x800.jpg' },
+            { uri: 'https://www.seriouseats.com/thmb/IBikLAGkkP2QVaF3vLIk_LeNqHM=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/rich-and-creamy-tonkotsu-ramen-broth-from-scratch-recipe-Diana-Chistruga-hero-6d318fadcca64cc9ac3e1c40fc7682fb.JPG' },
+            { uri: 'https://glebekitchen.com/wp-content/uploads/2017/04/tonkotsuramenfront-500x500.jpg' }
+        ],
+        description: 'Pork Bone Ramen, a simplified version of the rich and creamy Japanese noodle soup made with pork broth, flavored with soy sauce and garlic oil, topped with chashu pork, boiled egg, and green onions.',
         ingredients: [
             '1 serving ramen noodles',
             '2 cups pork broth (use tonkotsu soup base or pork bone broth packet)',
@@ -97,10 +112,15 @@ const recipes = [
     },
     {
         id: '4',
-        name: '🧂 Shio Ramen (Salt Ramen)',
+        name: '🧂 Shio Ramen',
         time: '20–25 minutes',
         servings: '1',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2022/08/Shio-Ramen-9487-II.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2022/08/Shio-Ramen-9487-II.jpg' },
+            { uri: 'https://gastroplant.com/wp-content/uploads/2019/08/1406_Vegan-Shio-Ramen_550.jpg' },
+            { uri: 'https://gastroplant.com/wp-content/uploads/2019/08/1406_Vegan-Shio-Ramen_003.jpg' }
+        ],
+        description: 'Salt Ramen, a light and clear Japanese noodle soup with a delicate salt-based broth, garnished with chicken slices, corn, boiled egg, and green onions.',
         ingredients: [
             '1 serving ramen noodles',
             '2 cups chicken broth',
@@ -123,10 +143,15 @@ const recipes = [
     },
     {
         id: '5',
-        name: '🌶️ Spicy Ramen (Tantanmen Style)',
+        name: '🌶️ Spicy Ramen',
         time: '30–40 minutes',
         servings: '1',
-        image: 'https://www.justonecookbook.com/wp-content/uploads/2023/03/Tan-Tan-Ramen-6841-II-1024x1536.jpg',
+        images: [
+            { uri: 'https://www.justonecookbook.com/wp-content/uploads/2023/03/Tan-Tan-Ramen-6841-II-1024x1536.jpg' },
+            { uri: 'https://dinnerthendessert.com/wp-content/uploads/2023/08/Spicy-Ramen-10.jpg' },
+            { uri: 'https://lindseyeatsla.com/wp-content/uploads/2025/01/Lindsey_Eats_Spicy_Miso_Ramen-2.jpg' }
+        ],
+        description: 'Spicy Ramen (Tantanmen Style), a flavorful Japanese noodle soup inspired by Tantanmen, featuring a spicy miso and sesame broth, topped with ground pork, bok choy, and green onions.',
         ingredients: [
             '1 serving ramen noodles',
             '2 cups chicken or pork broth',
@@ -153,7 +178,7 @@ const recipes = [
 const Ramen = ({ navigation }) => {
     const renderRecipe = ({ item }) => (
         <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('RecipeDetail', { recipe: item })}>
-            <Image source={{ uri: item.image }} style={styles.recipeImage} />
+            <Image source={item.images[0]} style={styles.recipeImage} />
             <Text style={styles.recipeTitle}>{item.name}</Text>
         </TouchableOpacity>
     );
@@ -183,6 +208,11 @@ const Ramen = ({ navigation }) => {
                 <TouchableOpacity style={styles.navItem} onPress={() => navigation.navigate('Categories')}>
                     <Text style={styles.navEmoji}>🍱</Text>
                     <Text style={styles.navText}>Categories</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={styles.navItem}>
+                    <Text style={styles.navEmoji}>➕</Text>
+                    <Text style={styles.navText}>Add Recipe</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity style={styles.navItem}>

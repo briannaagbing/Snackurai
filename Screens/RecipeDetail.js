@@ -1,10 +1,17 @@
-import React from 'react';
-import { View, Text, Image, ScrollView, TouchableOpacity, SafeAreaView } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, Image, ScrollView, TouchableOpacity, SafeAreaView, Dimensions } from 'react-native';
 import styles from '../Styles/RecipeDetailStyles';
 
 const RecipeDetail = ({ route, navigation }) => {
     const { recipe } = route.params;
-    const imageSource = typeof recipe.image === 'string' ? { uri: recipe.image } : recipe.image;
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const { width } = Dimensions.get('window');
+    const images = recipe.images || [];
+
+    const handleScroll = (event) => {
+        const index = Math.round(event.nativeEvent.contentOffset.x / width -32);
+        setCurrentIndex(index);
+    };
 
     return (
         <SafeAreaView style={styles.container}>
@@ -16,7 +23,47 @@ const RecipeDetail = ({ route, navigation }) => {
             </View>
 
             <ScrollView contentContainerStyle={styles.scrollContainer}>
-                <Image source={imageSource} style={styles.recipeImage} />
+                <ScrollView
+                    horizontal
+                    pagingEnabled={false} // 👈 disable built-in paging (it conflicts with spacing)
+                    showsHorizontalScrollIndicator={false}
+                    onScroll={handleScroll}
+                    scrollEventThrottle={16}
+                    style={[styles.imageContainer, { width }]}
+                    contentContainerStyle={{
+                        paddingHorizontal: 16, // equal padding left + right
+                    }}
+                    snapToInterval={width - 48} // 👈 snap with spacing between images
+                    decelerationRate="fast"
+                    >
+                    {images.map((img, index) => (
+                        <Image
+                        key={index}
+                        source={img}
+                        style={[
+                            styles.recipeImage,
+                            {
+                            width: width - 80, // slightly smaller width for visible gaps
+                            marginRight: 16,   // spacing between images
+                            borderRadius: 12,
+                            },
+                        ]}
+                        />
+                    ))}
+                </ScrollView>
+                {images.length > 1 && (
+                    <View style={styles.indicatorContainer}>
+                        {images.map((_, index) => (
+                            <View
+                                key={index}
+                                style={[
+                                    styles.dot,
+                                    { backgroundColor: index === currentIndex ? '#B04646' : '#ccc' }
+                                ]}
+                            />
+                        ))}
+                    </View>
+                )}
                 <Text style={styles.recipeTitle}>{recipe.name}</Text>
                 <Text style={styles.meta}>
                     ⏱ {(() => {
