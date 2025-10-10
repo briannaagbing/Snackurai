@@ -14,6 +14,7 @@ import Desserts from './Screens/Desserts';
 import Drinks from './Screens/Drinks';
 import RecipeDetail from './Screens/RecipeDetail';
 
+
 const Stack = createNativeStackNavigator();
 
 export default function App() {
