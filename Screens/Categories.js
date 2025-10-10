@@ -65,7 +65,7 @@ const Categories = ({ navigation }) => {
                     <Text style={CategoriesStyles.navText}>Add Recipe</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity style={CategoriesStyles.navItem}>
+                <TouchableOpacity style={CategoriesStyles.navItem} onPress={() => navigation.navigate('Favorites')}>
                     <Text style={CategoriesStyles.navEmoji}>❤️</Text>
                     <Text style={CategoriesStyles.navText}>Favorites</Text>
                 </TouchableOpacity>
