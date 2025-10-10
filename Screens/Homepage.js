@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { HomepageStyles } from '../Styles/HomepageStyles'; // Adjust the path as needed
 
 const Homepage = ({ navigation }) => {
     return (

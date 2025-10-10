@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native';
 
-export default StyleSheet.create({
+export const CategoriesStyles = StyleSheet.create({
+
     container: {
         flex: 1,
         backgroundColor: '#FFFFFF',

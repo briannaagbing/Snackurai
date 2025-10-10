@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, FlatList, Image, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import styles from '../Styles/BreakfastStyles';
+import styles from '../Styles/RecipeStyles';
 
 const recipes = [
     {

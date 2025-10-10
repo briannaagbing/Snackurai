@@ -1,36 +1,39 @@
 import React from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import styles from '../Styles/CategoriesStyles';
+import { CategoriesStyles } from '../Styles/CategoriesStyles';
 
 const categories = [
-    { id: '1', name: '🍳 Breakfast Recipes ', screen: 'Breakfast' },
+    { id: '1', name: '🍳 Breakfast Recipes', screen: 'Breakfast' },
     { id: '2', name: '🍚 Rice Bowl Recipes', screen: 'RiceBowl' },
     { id: '3', name: '🍜 Ramen Recipes', screen: 'Ramen' },
     { id: '4', name: '🍘 Quick Snacks Recipes', screen: 'QuickSnacks' },
-    { id: '5', name: '🍤 Side Dishes Recipes', screen: 'SideDishes'},
+    { id: '5', name: '🍤 Side Dishes Recipes', screen: 'SideDishes' },
     { id: '6', name: '🍰 Dessert Recipes', screen: 'Desserts' },
     { id: '7', name: '🍵 Drinks Recipes' },
 ];
 
 const Categories = ({ navigation }) => {
-const handlePress = (item) => {
-    if (item.screen) {
-        navigation.navigate(item.screen);
-    }
-};
+    const handlePress = (item) => {
+        if (item.screen) {
+            navigation.navigate(item.screen);
+        }
+    };
 
     const renderItem = ({ item }) => (
-        <TouchableOpacity style={styles.categoryCard} onPress={() => handlePress(item)}>
-            <Text style={styles.categoryText}>{item.name}</Text>
+        <TouchableOpacity
+            style={CategoriesStyles.categoryCard}
+            onPress={() => handlePress(item)}
+        >
+            <Text style={CategoriesStyles.categoryText}>{item.name}</Text>
         </TouchableOpacity>
     );
 
     return (
-        <SafeAreaView style={styles.container}>
-            <View style={styles.header}>
-                <Text style={styles.title}>Categories 🍱</Text>
-                <Text style={styles.subtitle}>
+        <SafeAreaView style={CategoriesStyles.container}>
+            <View style={CategoriesStyles.header}>
+                <Text style={CategoriesStyles.title}>Categories 🍱</Text>
+                <Text style={CategoriesStyles.subtitle}>
                     Explore all Japanese-inspired recipes by type!
                 </Text>
             </View>
@@ -39,11 +42,11 @@ const handlePress = (item) => {
                 data={categories}
                 renderItem={renderItem}
                 keyExtractor={(item) => item.id}
-                contentContainerStyle={styles.listContainer}
+                contentContainerStyle={CategoriesStyles.listContainer}
                 showsVerticalScrollIndicator={false}
             />
 
-            <View style={styles.navbar}>
+            <View style={CategoriesStyles.navbar}>
                 <TouchableOpacity
                     style={CategoriesStyles.navItem}
                     onPress={() => navigation.navigate('Home')}

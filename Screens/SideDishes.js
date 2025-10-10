@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text,FlatList, Image, SafeAreaView, TouchableOpacity } from 'react-native';
-import styles from '../Styles/SideDishesStyles';
+import styles from '../Styles/RecipeStyles';
 
 const recipes = [
     {
