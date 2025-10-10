@@ -5,44 +5,12 @@ import styles from '../Styles/RecipeDetailStyles';
 const RecipeDetail = ({ route }) => {
     const { recipe } = route.params;
     const [currentIndex, setCurrentIndex] = useState(0);
-    const [isFavorited, setIsFavorited] = useState(false);
     const { width } = Dimensions.get('window');
     const images = recipe.images || [];
 
     const handleScroll = (event) => {
         const index = Math.round(event.nativeEvent.contentOffset.x / (width - 48));
         setCurrentIndex(index);
-    };
-
-    useEffect(() => {
-        const checkFavorite = async () => {
-            try {
-                const favorites = await AsyncStorage.getItem('favorites');
-                const parsed = favorites ? JSON.parse(favorites) : [];
-                const uniqueId = `${category}-${recipe.id}`;
-                setIsFavorited(parsed.some(fav => fav.uniqueId === uniqueId));
-            } catch (error) {
-                console.error('Error checking favorite:', error);
-            }
-        };
-        if (category) checkFavorite();
-    }, [category, recipe.id]);
-
-    const toggleFavorite = async () => {
-        try {
-            const favorites = await AsyncStorage.getItem('favorites');
-            let parsed = favorites ? JSON.parse(favorites) : [];
-            const uniqueId = `${category}-${recipe.id}`;
-            if (isFavorited) {
-                parsed = parsed.filter(fav => fav.uniqueId !== uniqueId);
-            } else {
-                parsed.push({ ...recipe, uniqueId });
-            }
-            await AsyncStorage.setItem('favorites', JSON.stringify(parsed));
-            setIsFavorited(!isFavorited);
-        } catch (error) {
-            console.error('Error toggling favorite:', error);
-        }
     };
 
     return (
@@ -63,7 +31,7 @@ const RecipeDetail = ({ route }) => {
                         <View key={index} style={styles.imageWrapper}>
                             <Image
                                 source={img}
-                                style={[styles.recipeImage, { width: width - 80 }]}
+                                style={[styles.recipeImage, { width: width - 60 }]}
                             />
                         </View>
                     ))}

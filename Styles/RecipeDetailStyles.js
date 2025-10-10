@@ -11,14 +11,14 @@ export default StyleSheet.create({
         paddingBottom: 100,
     },
     imageContainer: {
-        height: 400,
-        marginBottom: 12,
+        height: 400, // Taller container for full image display
+        marginBottom: 16,
     },
     imageScrollContent: {
         paddingHorizontal: 16,
     },
     imageWrapper: {
-        borderRadius: 16, 
+        borderRadius: 18,
         overflow: 'hidden',
         marginRight: 16,
         shadowColor: '#000',
@@ -27,9 +27,9 @@ export default StyleSheet.create({
         elevation: 4,
     },
     recipeImage: {
-        height: 400,
+        height: 400, // Makes image longer vertically
         borderRadius: 18,
-        resizeMode: 'cover',
+        resizeMode: 'cover', // Keeps natural proportions
     },
     indicatorContainer: {
         flexDirection: 'row',
