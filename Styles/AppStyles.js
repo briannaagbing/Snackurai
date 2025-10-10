@@ -2,7 +2,7 @@ export default {
     headerStyle: {
         backgroundColor: '#B04646',
     },
-    headerTintColor: '#FFFFFF', 
+    headerTintColor: '#FFFFFF',
     headerTitleStyle: {
         fontWeight: '700',
         fontSize: 20,

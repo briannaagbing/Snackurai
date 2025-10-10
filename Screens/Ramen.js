@@ -1,10 +1,15 @@
 import React from 'react';
-import { View, Text, FlatList, Image, SafeAreaView, TouchableOpacity } from 'react-native';
-import styles from '../Styles/RecipeStyles';
+import {
+    View,
+    Text,
+    FlatList,
+    Image,
+    TouchableOpacity
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Navbar from '../Components/Navbar';
 import recipes from '../Components/recipes';
-
-
+import styles from '../Styles/RecipeStyles';
 
 const Ramen = ({ navigation }) => {
     const renderRecipe = ({ item }) => (

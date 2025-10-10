@@ -1,18 +1,13 @@
 import React from 'react';
-import { View, Text, FlatList, TouchableOpacity } from 'react-native';
+import {
+    View,
+    Text,
+    FlatList,
+    TouchableOpacity
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CategoriesStyles } from '../Styles/CategoriesStyles';
 import Navbar from '../Components/Navbar';
-
-const categories = [
-    { id: '1', name: '🍳 Breakfast Recipes', screen: 'Breakfast' },
-    { id: '2', name: '🍚 Rice Bowl Recipes', screen: 'RiceBowl' },
-    { id: '3', name: '🍜 Ramen Recipes', screen: 'Ramen' },
-    { id: '4', name: '🍘 Quick Snacks Recipes', screen: 'QuickSnacks' },
-    { id: '5', name: '🍤 Side Dishes Recipes', screen: 'SideDishes' },
-    { id: '6', name: '🍰 Dessert Recipes', screen: 'Desserts' },
-    { id: '7', name: '🍵 Drinks Recipes', screen: 'Drinks' },
-];
 
 const Categories = ({ navigation }) => {
     const handlePress = (item) => {
@@ -53,3 +48,14 @@ const Categories = ({ navigation }) => {
 };
 
 export default Categories;
+
+// array of categories
+const categories = [
+    { id: '1', name: '🍳 Breakfast Recipes', screen: 'Breakfast' },
+    { id: '2', name: '🍚 Rice Bowl Recipes', screen: 'RiceBowl' },
+    { id: '3', name: '🍜 Ramen Recipes', screen: 'Ramen' },
+    { id: '4', name: '🍘 Quick Snacks Recipes', screen: 'QuickSnacks' },
+    { id: '5', name: '🍤 Side Dishes Recipes', screen: 'SideDishes' },
+    { id: '6', name: '🍰 Dessert Recipes', screen: 'Desserts' },
+    { id: '7', name: '🍵 Drinks Recipes', screen: 'Drinks' },
+];

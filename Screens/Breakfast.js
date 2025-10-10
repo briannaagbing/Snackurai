@@ -1,14 +1,20 @@
 import React from 'react';
-import { View, Text, FlatList, Image, TouchableOpacity } from 'react-native';
+import { 
+    View, 
+    Text, 
+    FlatList, 
+    Image, 
+    TouchableOpacity 
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import styles from '../Styles/RecipeStyles';
 import Navbar from '../Components/Navbar';
 import recipes from '../Components/recipes';
+import styles from '../Styles/RecipeStyles';
 
 const Breakfast = ({ navigation }) => {
     const renderRecipe = ({ item }) => (
         <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('RecipeDetail', { recipe: item })}>
-            <Image source={item.images[0]} style={styles.recipeImage} />
+            <Image source={item.images[0]} style={styles.recipeImage} /> 
             <Text style={styles.recipeTitle}>{item.name}</Text>
         </TouchableOpacity>
     );
@@ -21,7 +27,6 @@ const Breakfast = ({ navigation }) => {
                 <Text style={styles.headerTitle}>Breakfast Recipes</Text>
                 <Text style={styles.headerSubtitle}>Start your day with Japanese classics ☀️</Text>
             </View>
-
 
             <FlatList
                 data={recipes.breakfast}

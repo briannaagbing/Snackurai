@@ -1,7 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, Image, ScrollView, SafeAreaView, Dimensions, TouchableOpacity } from 'react-native';
-import styles from '../Styles/RecipeDetailStyles';
+import {
+    View,
+    Text,
+    Image,
+    ScrollView,
+    Dimensions,
+    TouchableOpacity
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import styles from '../Styles/RecipeDetailStyles';
 
 const RecipeDetail = ({ route }) => {
     const { recipe, category } = route.params;
@@ -10,14 +18,13 @@ const RecipeDetail = ({ route }) => {
     const { width } = Dimensions.get('window');
     const images = recipe.images || [];
 
-    const uniqueId = `${category}-${recipe.id}`; // consistent unique ID
+    const uniqueId = `${category}-${recipe.name}`;
 
     const handleScroll = (event) => {
         const index = Math.round(event.nativeEvent.contentOffset.x / (width - 48));
         setCurrentIndex(index);
     };
 
-    // Check if this recipe is already in favorites
     const checkFavorite = async () => {
         try {
             const favorites = await AsyncStorage.getItem('favorites');
@@ -53,7 +60,6 @@ const RecipeDetail = ({ route }) => {
     return (
         <SafeAreaView style={styles.container}>
             <ScrollView contentContainerStyle={styles.scrollContainer}>
-                {/* Image Carousel */}
                 <ScrollView
                     horizontal
                     pagingEnabled={false}
@@ -75,7 +81,6 @@ const RecipeDetail = ({ route }) => {
                     ))}
                 </ScrollView>
 
-                {/* Dot Indicators */}
                 {images.length > 1 && (
                     <View style={styles.indicatorContainer}>
                         {images.map((_, index) => (
@@ -90,7 +95,6 @@ const RecipeDetail = ({ route }) => {
                     </View>
                 )}
 
-                {/* Title + Favorite Toggle */}
                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
                     <Text style={styles.recipeTitle}>{recipe.name}</Text>
                     <TouchableOpacity onPress={toggleFavorite} style={{ marginLeft: 10 }}>
@@ -98,7 +102,6 @@ const RecipeDetail = ({ route }) => {
                     </TouchableOpacity>
                 </View>
 
-                {/* Time & Servings */}
                 <Text style={styles.meta}>
                     ⏱ {(() => {
                         if (recipe.time) return recipe.time;
@@ -108,7 +111,6 @@ const RecipeDetail = ({ route }) => {
                     })()}   🍽 Servings: {recipe.servings}
                 </Text>
 
-                {/* Description */}
                 {recipe.description && (
                     <>
                         <Text style={styles.description}>{recipe.description}</Text>
@@ -116,7 +118,6 @@ const RecipeDetail = ({ route }) => {
                     </>
                 )}
 
-                {/* Ingredients */}
                 <Text style={styles.sectionTitle}>Ingredients:</Text>
                 {recipe.ingredients.map((ingredient, index) => (
                     <Text key={index} style={styles.textItem}>• {ingredient}</Text>
@@ -125,7 +126,6 @@ const RecipeDetail = ({ route }) => {
                 <View style={styles.spacer} />
                 <View style={styles.divider} />
 
-                {/* Steps */}
                 <Text style={styles.sectionTitle}>Steps:</Text>
                 {recipe.steps.map((step, index) => (
                     <Text key={index} style={styles.textItem}>{index + 1}. {step}</Text>

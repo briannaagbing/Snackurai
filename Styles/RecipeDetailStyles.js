@@ -11,7 +11,7 @@ export default StyleSheet.create({
         paddingBottom: 100,
     },
     imageContainer: {
-        height: 400, // Taller container for full image display
+        height: 400,
         marginBottom: 16,
     },
     imageScrollContent: {
@@ -27,9 +27,9 @@ export default StyleSheet.create({
         elevation: 4,
     },
     recipeImage: {
-        height: 400, // Makes image longer vertically
+        height: 400,
         borderRadius: 18,
-        resizeMode: 'cover', // Keeps natural proportions
+        resizeMode: 'cover',
     },
     indicatorContainer: {
         flexDirection: 'row',

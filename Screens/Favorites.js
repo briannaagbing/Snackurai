@@ -1,8 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, FlatList, Image, SafeAreaView, TouchableOpacity, Alert } from 'react-native';
+import {
+    View,
+    Text,
+    FlatList,
+    Image,
+    TouchableOpacity,
+    Alert
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import styles from '../Styles/RecipeStyles';
 import Navbar from '../Components/Navbar';
+import styles from '../Styles/RecipeStyles';
 
 const Favorites = ({ navigation }) => {
     const [favorites, setFavorites] = useState([]);
