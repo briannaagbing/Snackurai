@@ -9,6 +9,7 @@ const recipes = [
         time: '10–12 minutes',
         servings: '2',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2012/03/Tamagoyaki-IV.jpg',
+        description: 'Japanese Rolled Omelette, a slightly sweet and savory layered omelette made by rolling together several thin layers of cooked egg, perfect for breakfast or as a side dish.',
         ingredients: [
             '2 eggs',
             '1 teaspoon soy sauce',
@@ -30,6 +31,7 @@ const recipes = [
         time: '35–40 minutes',
         servings: '3-4',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2022/11/Roasted-Kabocha-1111-II-800x1200.jpg',
+        description: 'A simple and delicious side dish featuring kabocha squash, roasted to bring out its natural sweetness and enhanced with a savory glaze of soy sauce and mirin.',
         ingredients: [
             '½ medium kabocha squash (about 600 g / 1.3 lb)',
             '2 tablespoons olive oil or sesame oil',
@@ -56,6 +58,7 @@ const recipes = [
         time: '10 minutes',
         servings: '2',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2023/07/Japanese-Cucumber-Salad-Sunomono-0734-II-800x1200.jpg',
+        description: 'Japanese Cucumber Salad, a light and refreshing side dish made with thinly sliced cucumbers dressed in a tangy mixture of rice vinegar, sugar, and soy sauce, perfect for cleansing the palate.',
         ingredients: [
             '1 cucumber (thinly sliced)',
             '1 tablespoon rice vinegar',
@@ -77,6 +80,7 @@ const recipes = [
         time: '15–20 minutes',
         servings: '2',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2025/02/Miso-Glazed-Eggplant-3360-II-800x1200.jpg',
+        description: 'Miso-Glazed Eggplant, a savory and slightly sweet Japanese side dish featuring tender eggplant halves topped with a rich miso glaze, perfect for complementing any meal.',
         ingredients: [
             '1 eggplant (halved lengthwise)',
             '1 tablespoon miso paste',
@@ -100,6 +104,7 @@ const recipes = [
         time: '8 minutes',
         servings: '2',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2023/03/Goma-Dare-Sesame-Sauce-7016-II-800x1200.jpg',
+        description: 'Spinach with Sesame Dressing, a simple and nutritious Japanese side dish featuring blanched spinach tossed in a flavorful sesame dressing made from ground sesame seeds, soy sauce, and sugar.',
         ingredients: [
             '1 bunch spinach',
             '2 tablespoons sesame seeds',

@@ -5,10 +5,11 @@ import styles from '../Styles/RecipeStyles';
 const recipes = [
     {
         id: '1',
-        name: '⛩️ Shoyu Ramen (Soy Sauce Ramen)',
+        name: '⛩️ Shoyu Ramen',
         time: '45–60 minutes',
         servings: '2',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2023/04/Shoyu-Ramen-8285-II-1024x1536.jpg',
+        description: 'Soy Sauce Ramen, a classic Japanese noodle soup with a savory soy-based broth, topped with chashu pork, soft-boiled eggs, and green onions.',
         ingredients: [
             '4 cups (1 liter) chicken stock or dashi',
             '1 ½ tablespoons soy sauce',
@@ -42,6 +43,7 @@ const recipes = [
         time: '45–55 minutes',
         servings: '2',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2019/05/Miso-Ramen-II.jpg',
+        description: 'Miso Ramen, a flavorful Japanese noodle soup with a rich miso-based broth, topped with corn, bean sprouts, chashu pork, and green onions.',
         ingredients: [
             '4 cups (1 liter) chicken or pork broth',
             '2 tablespoons miso paste (red or mixed)',
@@ -72,10 +74,11 @@ const recipes = [
     },
     {
         id: '3',
-        name: '🐷 Tonkotsu Ramen (Simplified Version)',
+        name: '🐷 Tonkotsu Ramen',
         time: '1 hour',
         servings: '1',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2025/05/Easy-Tonkotsu-Ramen-Recipe-8642-I-1-1200x800.jpg',
+        description: 'Pork Bone Ramen, a simplified version of the rich and creamy Japanese noodle soup made with pork broth, flavored with soy sauce and garlic oil, topped with chashu pork, boiled egg, and green onions.',
         ingredients: [
             '1 serving ramen noodles',
             '2 cups pork broth (use tonkotsu soup base or pork bone broth packet)',
@@ -97,10 +100,11 @@ const recipes = [
     },
     {
         id: '4',
-        name: '🧂 Shio Ramen (Salt Ramen)',
+        name: '🧂 Shio Ramen',
         time: '20–25 minutes',
         servings: '1',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2022/08/Shio-Ramen-9487-II.jpg',
+        description: 'Salt Ramen, a light and clear Japanese noodle soup with a delicate salt-based broth, garnished with chicken slices, corn, boiled egg, and green onions.',
         ingredients: [
             '1 serving ramen noodles',
             '2 cups chicken broth',
@@ -123,10 +127,11 @@ const recipes = [
     },
     {
         id: '5',
-        name: '🌶️ Spicy Ramen (Tantanmen Style)',
+        name: '🌶️ Spicy Ramen ',
         time: '30–40 minutes',
         servings: '1',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2023/03/Tan-Tan-Ramen-6841-II-1024x1536.jpg',
+        description: 'Spicy Ramen (Tantanmen Style), a flavorful Japanese noodle soup inspired by Tantanmen, featuring a spicy miso and sesame broth, topped with ground pork, bok choy, and green onions.',
         ingredients: [
             '1 serving ramen noodles',
             '2 cups chicken or pork broth',

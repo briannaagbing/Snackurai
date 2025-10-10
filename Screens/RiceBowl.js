@@ -5,10 +5,11 @@ import styles from '../Styles/RecipeStyles';
 const recipes = [
     {
         id: '1',
-        name: '🥩 Gyudon (Japanese Beef Rice Bowl)',
+        name: '🥩 Gyudon ',
         time: '25–30 minutes',
         servings: '2',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2024/11/Gyudon-7476-II-1024x1536.jpg',
+        description: 'Japanese Beef Rice Bowl, a hearty bowl of rice topped with thinly sliced beef and onions simmered in a savory-sweet sauce.',
         ingredients: [
             '200 g thinly sliced beef (ribeye or chuck, sukiyaki cut)',
             '1 small onion (thinly sliced)',
@@ -30,10 +31,11 @@ const recipes = [
     },
     {
         id: '2',
-        name: '🍗 Oyakodon (Chicken and Egg Rice Bowl)',
+        name: '🍗 Oyakodon',
         time: '20–25 minutes',
         servings: '2',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2022/10/Oyakodon-0595-II-1024x1536.jpg',
+        description: 'Chicken and Egg Rice Bowl, a comforting bowl of rice topped with chicken, onions, and eggs simmered in a savory sauce.',
         ingredients: [
             '1 chicken thigh (cut bite-sized)',
             '1/2 onion (thinly sliced)',
@@ -56,10 +58,11 @@ const recipes = [
     },
     {
         id: '3',
-        name: '🐷 Katsudon (Pork Cutlet Bowl)',
+        name: '🐷 Katsudon',
         time: '30–35 minutes',
         servings: '2',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2025/02/Katsudon-Pork-Cutlet-Rice-Bowl-0402-II-1024x1536.jpg',
+        description: 'Pork Cutlet Bowl, A delicious rice bowl topped with a crispy pork cutlet simmered in a savory-sweet sauce with onions and eggs.',
         ingredients: [
             '1 pork loin (150–200 g)',
             'Salt & pepper',
@@ -82,10 +85,11 @@ const recipes = [
     },
     {
         id: '4',
-        name: '🐟 Salmon Donburi (Sake Don)',
+        name: '🐟 Sake Don',
         time: '15–20 minutes',
         servings: '1–2',
         image: 'https://sudachirecipes.com/wp-content/uploads/2020/01/salmon-sashimi-bowl-sq.jpg',
+        description: 'Salmon Sashimi Rice Bowl, A simple and fresh rice bowl topped with slices of raw salmon, nori, and a drizzle of soy sauce and sesame oil.',
         ingredients: [
             '1 cup cooked sushi rice',
             '100 g salmon (grilled or sashimi-grade)',
@@ -108,6 +112,7 @@ const recipes = [
         time: '30 minutes',
         servings: '2',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2020/04/Soy-Glazed-Eggplant-Donburi-0772-I.jpg',
+        description: 'A savory and satisfying rice bowl topped with tender eggplant glazed in a flavorful soy-based sauce, garnished with green onions and sesame seeds.',
         ingredients: [
             '2 medium Japanese or Chinese eggplants (or 1 large globe eggplant)',
             '2 tbsp vegetable oil (or sesame oil for more flavor)',

@@ -10,6 +10,7 @@ const recipes = [
         chillTime: '4 hours',
         servings: '16-20 pieces',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2019/02/Nama-Chocolate-II.jpg',
+        description: 'Rich and creamy Japanese-style chocolate truffles made with high-quality chocolate and fresh cream, dusted with cocoa powder for a decadent treat.',
         ingredients: [
             '400 g dark or milk chocolate (preferably 40–60% cocoa)',
             '200 ml heavy cream (minimum 35% fat)',
@@ -38,6 +39,7 @@ const recipes = [
         chillTime: '45 minutes',
         servings: '6 slices',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2024/12/Japanese-Cheesecake-4671-2024-NEW-II-768x1152.jpg',
+        description: 'Light and fluffy Japanese Cheesecake, a delightful dessert that combines the richness of cream cheese with the airy texture of a soufflé, perfect for any occasion.',
         ingredients: [
             '3 eggs (separated)',
             '120 g cream cheese',
@@ -63,6 +65,7 @@ const recipes = [
         chillTime: '15 minutes',
         servings: '2-3',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2020/01/Candied-Sweet-Potatoes-7869-II.jpg',
+        description: 'Candied Sweet Potatoes, a popular Japanese snack featuring crispy fried sweet potato wedges coated in a glossy, sweet syrup and sprinkled with sesame seeds.',
         ingredients: [
             '1 Japanese sweet potato (cut into wedges)',
             '2 tbsp sugar',
@@ -85,6 +88,7 @@ const recipes = [
         chillTime: '15 minutes',
         servings: '4 (2 sandwiches)',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2018/02/Purin-Dora-II.jpg',
+        description: 'A beloved Japanese confection consisting of two fluffy pancakes sandwiched together with a sweet filling, traditionally red bean paste but also delicious with custard or chocolate.',
         ingredients: [
             '1 cup flour',
             '2 eggs',
@@ -109,6 +113,7 @@ const recipes = [
         chillTime: '3 minutes',
         servings: '6-8 pieces',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2020/03/Warabi-Mochi-1599-II-768x1152.jpg',
+        description: 'Soft and chewy Japanese rice cakes made from glutinous rice flour, often filled with sweet fillings like red bean paste or fruit, and dusted with starch to prevent sticking.',
         ingredients: [
             '1 cup glutinous rice flour',
             '3/4 cup water',
@@ -131,6 +136,7 @@ const recipes = [
         chillTime: '3-4 hours',
         servings: '2-3',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2021/08/Green-Tea-Ice-Cream-0120-II-760x1140.jpg',
+        description: 'Creamy and refreshing Japanese green tea ice cream made with matcha powder, perfect for a cool treat on a warm day or as a delightful dessert.',
         ingredients: [
             '1 cup heavy cream',
             '1/2 cup milk',
@@ -152,6 +158,7 @@ const recipes = [
         chillTime: '10 minutes',
         servings: '2-3 pancakes',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2024/11/Fluffy-Japanese-Souffle-Pancakes-9319-II-760x1140.jpg',
+        description: 'Light and airy Japanese soufflé pancakes that are thick, fluffy, and melt-in-your-mouth, perfect for a special breakfast or dessert treat.',
         ingredients: [
             '2 large eggs (separated)',
             '2 tbsp milk',

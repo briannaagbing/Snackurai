@@ -5,10 +5,11 @@ import styles from '../Styles/RecipeStyles';
 const recipes = [
     {
         id: '1',
-        name: '🐙 TAKOYAKI (Octopus Balls)',
+        name: '🐙 Takoyaki',
         time: '30–40 minutes',
         servings: '4',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2025/08/Takoyaki-Recipe-2966-II-1024x1536.jpg',
+        description: 'Octopus Balls, a popular Japanese street food consisting of crispy on the outside and soft on the inside octopus-filled batter balls, topped with savory takoyaki sauce, creamy mayo, seaweed flakes, and bonito flakes.',
         ingredients: [
             'For the Batter:',
             '1 cup (120 g) all-purpose flour',
@@ -43,10 +44,11 @@ const recipes = [
     },
     {
         id: '2',
-        name: '🍙 ONIGIRI (Rice Balls)',
+        name: '🍙 Onigiri',
         time: '10 minutes',
         servings: '2–3',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2023/09/Onigiri-Japanese-Rice-Balls-2053-II-1024x1536.jpg',
+        description: 'Japanese Rice Balls, a simple and versatile snack made with seasoned rice and various fillings, shaped into triangles or balls, and wrapped with nori seaweed.',
         ingredients: [
             '1 cup cooked Japanese rice',
             'A pinch of salt',
@@ -62,10 +64,11 @@ const recipes = [
     },
     {
         id: '3',
-        name: '🍢 YAKITORI (Grilled Chicken Skewers)',
+        name: '🍢 Yakitori',
         time: '20–25 minutes',
         servings: '2',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2024/04/Yakitori-7804-II-1024x1536.jpg',
+        description: 'Grilled Chicken Skewers, a popular Japanese street food featuring bite-sized pieces of chicken and green onions grilled to perfection and glazed with a savory-sweet sauce.',
         ingredients: [
             '200 g chicken thigh (cubed)',
             'Green onions (cut into 1-inch pieces)',
@@ -83,10 +86,11 @@ const recipes = [
     },
     {
         id: '4',
-        name: '🍡 DANGO (Sweet Rice Dumplings)',
+        name: '🍡 Dango',
         time: '20 minutes',
         servings: '4 skewers',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2019/09/Tsukimi-Dango-0908-II.jpg',
+        description: 'Sweet Rice Dumplings, chewy and delightful Japanese dumplings made from glutinous rice flour, skewered and glazed with a sweet soy sauce-based glaze.',
         ingredients: [
             '1 cup glutinous rice flour',
             '½ cup water',
@@ -104,10 +108,11 @@ const recipes = [
     },
     {
         id: '5',
-        name: '🥪 JAPANESE EGG SANDWICH (Tamago Sando)',
+        name: '🥪 Tamago Sando',
         time: '5–7 minutes',
         servings: '1',
         image: 'https://www.justonecookbook.com/wp-content/uploads/2019/03/Tamago-Sando-II.jpg',
+        description: 'Japanese Egg Sandwich, a fluffy and creamy sandwich made with soft white bread and a rich egg salad filling, perfect for a quick snack or light meal.',
         ingredients: [
             '2 slices milk bread (shokupan or white bread)',
             '1 hard-boiled egg',
