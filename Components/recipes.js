@@ -202,7 +202,7 @@ export const recipes = {
       servings: '2',
       images: [
         { uri: 'https://www.justonecookbook.com/wp-content/uploads/2025/02/Katsudon-Pork-Cutlet-Rice-Bowl-0402-II-1024x1536.jpg' },
-        { uri: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Katsudon_001.jpg/1200px-Katsudon_001.jpg' },
+        { uri: 'https://japanesetaste.nl/cdn/shop/articles/how-to-make-katsudon-pork-cutlet-rice-bowl-at-home-japanese-taste.jpg?v=1737982271&width=5760' },
         { uri: 'https://sudachirecipes.com/wp-content/uploads/2020/04/katsudon-sqr.jpg' }
       ],
       description: 'Pork Cutlet Bowl, A delicious rice bowl topped with a crispy pork cutlet simmered in a savory-sweet sauce with onions and eggs.',
@@ -931,7 +931,7 @@ export const recipes = {
       images: [
         { uri: 'https://www.justonecookbook.com/wp-content/uploads/2024/11/Fluffy-Japanese-Souffle-Pancakes-9319-II-760x1140.jpg' },
         { uri: 'https://www.mochimommy.com/wp-content/uploads/2023/02/DSC05749.jpg' },
-        { uri: 'https://food.fnr.sndimg.com/content/dam/images/food/fullset/2017/4/7/0/FNK_Fluffy-Japanese-Pancakes-H_s4x3.jpg.rend.hgtvcom.1280.960.suffix/1491598033896.webp' }
+        { uri: 'https://twoplaidaprons.com/wp-content/uploads/2022/11/Japanese-souffle-pancake-thumbnail.jpg' }
       ],
       description: 'Light and airy Japanese soufflé pancakes that are thick, fluffy, and melt-in-your-mouth, perfect for a special breakfast or dessert treat.',
       ingredients: [
@@ -1043,7 +1043,7 @@ export const recipes = {
       servings: '1',
       images: [
         { uri: 'https://www.chopstickchronicles.com/wp-content/uploads/2016/09/calpis-12-768x768.jpg' },
-        { uri: 'https://www.chopstickchronicles.com/wp-content/uploads/2016/09/calpis-12.jpg' },
+        { uri: 'https://i0.wp.com/proefjapan.com/wp-content/uploads/2020/05/IMG_2865.jpg?resize=1170%2C1755&ssl=1' },
         { uri: 'https://kneadinglovecom.wordpress.com/wp-content/uploads/2020/04/a1d62ae9-d5fb-4817-9a40-96a9f17715b1_1_201_a-1.jpeg?w=1200' }
       ],
       description: 'A popular Japanese soft drink with a unique sweet and tangy flavor, made from fermented milk and often enjoyed mixed with soda water for a fizzy treat.',
