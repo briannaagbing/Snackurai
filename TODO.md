@@ -1,3 +1,0 @@
-- [x] Update HomepageStyles.js to add search bar styles
-- [x] Update Homepage.js to add search functionality: imports, data, state, search bar, conditional FlatList
-- [ ] Test search and navigation
